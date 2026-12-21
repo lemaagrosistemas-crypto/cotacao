@@ -965,11 +965,17 @@ if((LOCAL||LOCALG)&&!window.claude){
  const MT=n=>/\.xlsx$/i.test(n)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.html?$/i.test(n)?'text/html':/\.pdf$/i.test(n)?'application/pdf':/\.json$/i.test(n)?'application/json':'application/octet-stream';
  const shareArq=async f=>{try{await navigator.share({files:[f]});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'falhou'}};
  const ldl={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data],{type:MT(filename)});
-  if(IOS&&navigator.canShare){const f=new File([b],filename,{type:MT(filename)});if(navigator.canShare({files:[f]})){
-   const r=await shareArq(f);if(r==='ok'||r==='cancel')return;
+  if(IOS){const f=new File([b],filename,{type:MT(filename)}),u=URL.createObjectURL(b);
    await new Promise(ok=>{let o=document.getElementById('arqIOS');if(o)o.remove();o=document.createElement('div');o.id='arqIOS';o.className='ovl';
-    o.innerHTML='<form style="text-align:center"><b>Arquivo pronto</b><p style="word-break:break-all">'+filename.replace(/[<>&]/g,'')+'</p><p>Toque em <b style="display:inline;font-size:inherit">Salvar arquivo</b> e escolha <b style="display:inline;font-size:inherit">Salvar em Arquivos</b> (fica no iPhone) ou mande pelo WhatsApp.</p><button type="button" class="pri" id="arqS" style="width:100%;min-height:48px">Salvar arquivo</button><button type="button" id="arqF" style="width:100%;min-height:44px;margin-top:8px">Fechar</button></form>';
-    document.body.appendChild(o);o.querySelector('#arqS').onclick=async()=>{const r2=await shareArq(f);if(r2!=='falhou'){o.remove();ok()}else{window.open(URL.createObjectURL(b),'_blank');o.remove();ok()}};o.querySelector('#arqF').onclick=()=>{o.remove();ok()}});return}}
+    const nm=filename.replace(/[<>&"]/g,'');
+    o.innerHTML='<form style="text-align:center"><b>Arquivo pronto</b><p style="word-break:break-all;font-size:14px">'+nm+'</p><p>Toque em <b style="display:inline;font-size:inherit">Salvar ou enviar</b> e escolha <b style="display:inline;font-size:inherit">Salvar em Arquivos</b> ou o WhatsApp.</p>'+
+     (navigator.canShare&&navigator.canShare({files:[f]})?'<button type="button" class="pri" id="arqS" style="width:100%;min-height:48px">Salvar ou enviar</button>':'')+
+     '<a class="bt" id="arqA" href="'+u+'" download="'+nm+'" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:8px;border:2px solid #1f5130;border-radius:12px;color:#14351f;font-weight:800;text-decoration:none">Abrir planilha</a>'+
+     '<p class="hint" style="font-size:13px;margin-top:8px">Se “Salvar ou enviar” abrir uma janela em branco, feche-a e toque em “Abrir planilha”. Na planilha aberta, toque no botão de compartilhar (quadrado com seta) para salvar ou mandar.</p>'+
+     '<button type="button" id="arqF" style="width:100%;min-height:44px;margin-top:8px">Fechar</button></form>';
+    document.body.appendChild(o);const fim=()=>{o.remove();setTimeout(()=>URL.revokeObjectURL(u),120000);ok()};
+    const s1=o.querySelector('#arqS');if(s1)s1.onclick=async()=>{const r=await shareArq(f);if(r==='ok')fim();else if(r==='falhou'){const f2=new File([b],filename,{type:'application/octet-stream'});const r2=await shareArq(f2);if(r2==='ok')fim()}};
+    o.querySelector('#arqF').onclick=fim});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
  window.claude={use:async k=>k==='db'?ldb:k==='downloads'?ldl:k==='user'?{id:async()=>LOCALG?'gestor':'local',isOwner:async()=>LOCALG,profiles:async()=>({})}:null};
 }
