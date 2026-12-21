@@ -148,6 +148,14 @@ body.pko{overflow:hidden}.pkl h4{margin:10px 0 2px;color:var(--g2);font-size:15p
 .lp td span{color:var(--mut);font-size:9pt}.lp .e{white-space:nowrap;color:var(--mut);font-size:9pt;text-align:right}.lp .v{white-space:nowrap;text-align:right;font-weight:700;color:var(--g2)}
 .lp tr:nth-child(even){background:light-dark(#f2f5ef,#1b2c1e)}
 #toast{pointer-events:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:calc(100% - 24px)}
+#verQ{position:fixed;inset:0;z-index:120;background:#eef1ec;overflow:auto;padding:12px}#verQ[hidden]{display:none}
+#verQ .tb{display:flex;gap:8px;flex-wrap:wrap;max-width:820px;margin:0 auto 10px}#verQ .tb button{min-height:44px;color:#14351f;background:#fff;border:2px solid #1f5130;font-weight:800}#verQ .tb button.pri{background:#e8b02a;border-color:#e8b02a}
+#docQ{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:20px 18px;border-radius:8px;font-size:14px}
+#docQ .cab{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1f4d2b;padding-bottom:10px}#docQ .cab img{height:56px}#docQ .cab h2{margin:0;font-size:22px;color:#1f4d2b;letter-spacing:.06em}
+#docQ .dados{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;margin:12px 0}#docQ .dados div{border-bottom:1px solid #e3e7e1;padding:3px 0;color:#111}#docQ .dados span{color:#5b6b60;font-size:12px;display:block}#docQ b{color:#111}
+#docQ .tw{overflow-x:auto}#docQ table{width:100%;border-collapse:collapse;margin-top:6px}#docQ th{background:#1f4d2b;color:#fff;text-align:left;padding:6px 7px;font-size:12px}#docQ td{padding:6px 7px;border-bottom:1px solid #e3e7e1;color:#111}#docQ td.n,#docQ th.n{text-align:right;white-space:nowrap}@media(max-width:560px){#docQ{padding:14px 10px;font-size:13px}#docQ th,#docQ td{padding:5px 4px;font-size:12px}#docQ .cab img{height:44px}#docQ .cab h2{font-size:19px}}#docQ tr.cat td{background:#e8f3ea;color:#1f4d2b;font-weight:800}
+#docQ .tot{margin-top:12px;display:flex;justify-content:flex-end}#docQ .tot div{background:#fff3cc;border:2px solid #e8b02a;border-radius:8px;padding:8px 14px;font-size:17px;font-weight:800;color:#111}#docQ .obs{margin-top:10px;color:#333}
+@media print{body.verq>*:not(#verQ){display:none!important}body.verq{background:#fff}#verQ{position:static;background:#fff;padding:0;overflow:visible}#verQ .tb{display:none}#docQ{max-width:none;padding:0;font-size:10pt}#docQ .cab img{height:46px}#docQ .cab h2{font-size:16pt}#docQ th,#docQ td{font-size:10pt;padding:4px 6px}#docQ .tot div{font-size:10pt}#docQ .dados span{font-size:8pt}@page{margin:12mm}#docQ,#docQ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
  <section id="vEd" hidden></section>
 </main>
@@ -492,6 +500,7 @@ function acts(){
   if(s==='enviada')h+=`<select id="eMot" style="width:auto;flex:1 1 200px" aria-label="Motivo da perda"><option value="">Perdida? escolha o motivo</option>${MOT.map(m=>`<option>${m}</option>`).join('')}</select>`;
   if(ed.id)h+='<button type="button" id="eDup">Duplicar</button>';
  }
+ if(tem)h+='<button type="button" id="eVer">Visualizar</button>';
  if(ed.id&&!(ed.pedidoNum&&s==='ganha')&&(g||(s!=='ganha'&&s!=='aguardando')))h+=`<button type="button" class="del${arm==='del'?' conf':''}" id="eDel">${arm==='del'?'Confirmar exclusão':'Excluir'}</button>`;
  if(a.dataset.h!==h){a.innerHTML=h;a.dataset.h=h}if(b.dataset.h!==bx){b.innerHTML=bx;b.dataset.h=bx}
 }
@@ -573,6 +582,7 @@ $('#vEd').addEventListener('click',async e=>{const b=e.target.closest('button,a'
  if(b.id==='eSvC'){const ok=await salvar(null,ed.id?'Cotação alterada':null);if(ok){drawEd();aviso('Gravada como cotação')}return}
  if(b.id==='eSvP'){if(b.classList.contains('off'))return;await gerarPed(false);return}
  if(b.id==='eGer'){const ok=await salvar('aguardando','Enviada ao gestor',{pedidoGer:new Date().toISOString(),motivoG:''});if(ok){const q=clone(ed);drawEd();if(LOCAL&&!NUV)await arqParaGestor(q);else aviso(NUV?'Enviada ao gestor pela internet. Ligue para ele e combine o desconto.':'Cotação enviada ao gestor. Ligue para ele e combine o desconto.')}return}
+ if(b.id==='eVer'){sync();verQ();return}
  if(b.id==='eArqG'){await arqParaGestor(clone(ed));return}
  if(b.id==='eArqV'){await arqParaVendedor(clone(ed));return}
  if(b.id==='eCopG'){navigator.clipboard.writeText(textoGestor()).then(()=>aviso('Texto copiado'),()=>aviso('Não foi possível copiar'));return}
@@ -640,6 +650,25 @@ async function baixarPedido(tipo){
  catch(e){aviso(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar agora.')}
 }
 
+function verQ(){const q=ed;if(!q)return;const pd=!!(q.pedidoNum&&q.status==='ganha'),L=q.itens.filter(i=>i.pid&&nm(i.qtd)>0);
+ const G={};L.forEach(i=>{const c=(prod(i.pid)||{}).cat||'Outro';(G[c]=G[c]||[]).push(i)});const GL=CAT.filter(c=>G[c]).concat(Object.keys(G).filter(c=>!CAT.includes(c))).map(c=>[c,G[c]]),multi=GL.length>1;
+ const vz=[...new Set(L.map(i=>i.venc))],vv=vz.length>1,emb=i=>{const p=prod(i.pid);return p&&p.emb?String(p.emb).replace('.',',')+' '+(p.un||i.un||''):''};
+ const vn=LOCAL?(vend[me]||''):vNm(q.vendedorId);const total=L.reduce((s,i)=>s+nm(i.qtd)*nm(i.preco),0);
+ const logo=($('header img')||$('img'))?.src||'';
+ let o=$('#verQ');if(!o){o=document.createElement('div');o.id='verQ';document.body.appendChild(o);
+  o.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='vqV'){o.hidden=true;document.body.classList.remove('verq')}if(t.id==='vqP'){try{window.print()}catch(_){aviso('Não foi possível imprimir neste aparelho.')}}})}
+ o.innerHTML=`<div class="tb"><button type="button" id="vqV">← Voltar</button><button type="button" class="pri" id="vqP">Imprimir / Salvar PDF</button></div><div id="docQ">
+ <div class="cab"><img src="${esc(logo)}" alt="LEMA"><h2>${pd?'PEDIDO':'COTAÇÃO'}</h2></div>
+ <div class="dados"><div><span>Produtor</span><b>${esc(up(q.clienteNome))}</b></div><div><span>Celular</span>${esc(q.tel||'—')}</div>
+ <div><span>Vendedor</span>${esc(up(vn)||'—')}</div><div><span>${pd?'Pedido':'Cotação'} nº</span>${esc(pd?q.pedidoNum:(q.num||'—'))}</div>
+ <div><span>Data</span>${dBR(q.data||hoje())}</div><div><span>Tabela</span>${TABS[tabDe(q)]||''}</div>
+ ${vv?'':`<div><span>Pagamento</span><b>${dBR(vz[0])}</b></div>`}${!pd&&q.valid?`<div><span>Validade</span>${dBR(isoBR(q.valid)||q.valid)}</div>`:''}${nm(q.area)>0?`<div><span>Área</span>${fN(q.area)} ha</div>`:''}</div>
+ <div class="tw"><table><thead><tr><th>Produto</th><th>Embalagem</th><th class="n">Volume</th>${vv?'<th>Pagamento</th>':''}<th class="n">Preço</th><th class="n">Total</th></tr></thead><tbody>
+ ${GL.map(([c,I])=>(multi?`<tr class="cat"><td colspan="${vv?6:5}">${esc(up(c))}</td></tr>`:'')+I.map(i=>`<tr><td>${esc(up(i.prod))}</td><td>${esc(emb(i))}</td><td class="n">${fN(nm(i.qtd))} ${esc(i.un||'')}</td>${vv?`<td>${dBR(i.venc)}</td>`:''}<td class="n">${brl(nm(i.preco))}</td><td class="n">${brl(nm(i.qtd)*nm(i.preco))}</td></tr>`).join('')).join('')}
+ </tbody></table></div><div class="tot"><div>TOTAL ${brl(total)}</div></div>${q.obs?`<p class="obs"><b>Observação:</b> ${esc(q.obs)}</p>`:''}</div>`;
+ o.hidden=false;document.body.classList.add('verq');o.scrollTop=0;
+ if(!L.length)aviso('Informe o volume dos produtos para aparecerem na visualização.');
+}
 async function gerarPed(baixar){
  sync();const bl=bloqEnvio();if(bl){$('#eEr').textContent=bl;return}
  const y=hoje().slice(0,4),n=Math.max(0,...cots.filter(x=>String(x.pedidoNum||'').startsWith('P'+y+'-')).map(x=>+String(x.pedidoNum).split('-')[1]||0));
@@ -992,6 +1021,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 10:02</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 10:08</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
