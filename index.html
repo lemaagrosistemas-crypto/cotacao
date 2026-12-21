@@ -153,7 +153,7 @@ body.pko{overflow:hidden}.pkl h4{margin:10px 0 2px;color:var(--g2);font-size:15p
 </main>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-19","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
+<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-21","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
 <script>
 {
 const LOCALG=!!(window.__LEMA_LOCAL__&&window.__LEMA_LOCAL__.gestor),LOCAL=!!window.__LEMA_LOCAL__&&!LOCALG;
@@ -961,7 +961,16 @@ if((LOCAL||LOCALG)&&!window.claude){
   setInterval(()=>{NUV.enviar();NUV.buscar()},60000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){NUV.enviar();NUV.buscar()}});
  }
- const ldl={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
+ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const MT=n=>/\.xlsx$/i.test(n)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.html?$/i.test(n)?'text/html':/\.pdf$/i.test(n)?'application/pdf':/\.json$/i.test(n)?'application/json':'application/octet-stream';
+ const shareArq=async f=>{try{await navigator.share({files:[f],title:f.name});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'falhou'}};
+ const ldl={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data],{type:MT(filename)});
+  if(IOS&&navigator.canShare){const f=new File([b],filename,{type:MT(filename)});if(navigator.canShare({files:[f]})){
+   const r=await shareArq(f);if(r==='ok'||r==='cancel')return;
+   await new Promise(ok=>{let o=document.getElementById('arqIOS');if(o)o.remove();o=document.createElement('div');o.id='arqIOS';o.className='ovl';
+    o.innerHTML='<form style="text-align:center"><b>Arquivo pronto</b><p style="word-break:break-all">'+filename.replace(/[<>&]/g,'')+'</p><p>Toque em <b style="display:inline;font-size:inherit">Salvar arquivo</b> e escolha <b style="display:inline;font-size:inherit">Salvar em Arquivos</b> (fica no iPhone) ou mande pelo WhatsApp.</p><button type="button" class="pri" id="arqS" style="width:100%;min-height:48px">Salvar arquivo</button><button type="button" id="arqF" style="width:100%;min-height:44px;margin-top:8px">Fechar</button></form>';
+    document.body.appendChild(o);o.querySelector('#arqS').onclick=async()=>{const r2=await shareArq(f);if(r2!=='falhou'){o.remove();ok()}else{window.open(URL.createObjectURL(b),'_blank');o.remove();ok()}};o.querySelector('#arqF').onclick=()=>{o.remove();ok()}});return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
  window.claude={use:async k=>k==='db'?ldb:k==='downloads'?ldl:k==='user'?{id:async()=>LOCALG?'gestor':'local',isOwner:async()=>LOCALG,profiles:async()=>({})}:null};
 }
 if(window.claude&&claude.use){
