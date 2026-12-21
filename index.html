@@ -44,7 +44,7 @@ header{background:#14351d;color:#fff;padding:28px 16px 30px}
 .vb{display:grid;gap:22px;justify-items:start}
 .vb label{color:#cfe3d3;font-size:13px;width:100%;max-width:260px}
 .vb input{background:rgba(255,255,255,.1);color:#fff;border:1px solid #ffffff55;min-height:44px;width:420px;max-width:calc(100vw - 32px);font-size:16px;letter-spacing:0}
-.vb input::placeholder{color:#cfe3d3}.vb input.vz0{border:2px solid var(--y)}#modo{margin:0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;width:max-content}#modo.mv{background:#e8f3ea;color:#2d6a3e}#modo.mg{background:#fff;color:#14351f}#bloq,.ovl{position:fixed;inset:0;z-index:99;background:rgba(10,25,15,.92);display:grid;place-items:center;padding:24px}#bloq[hidden],.ovl[hidden]{display:none}#bloq>div,.ovl>form{background:#fff;border-radius:16px;padding:24px;max-width:380px;width:100%;text-align:center}#bloq b,.ovl b{font-size:20px;display:block;margin-bottom:8px}#bloq>div,.ovl>form,.ovl p,.ovl b,#bloq p,#bloq b{color:#14351f}.ovl p,#bloq p{font-size:16px;font-weight:500}.ovl input{color:#111;background:#fff;border:2px solid #1f5130;font-weight:700}.ovl input::placeholder{color:#5b6b60}.ovl button{color:#14351f!important;font-weight:800;border-color:#1f5130}.ovl .tsel button{border-color:#1f5130;background:#fff}.ovl button.pri{background:var(--y);border-color:var(--y)}#bloq{z-index:100}.vlist .pl small{display:block;font-weight:400;color:var(--mut);font-size:13px}.pin{width:120px;min-height:38px;padding:4px 8px;font-weight:700;text-align:right}.tsel{display:flex;gap:8px;margin:4px 0 14px}.tsel button{flex:1;min-height:46px;font-weight:800;font-size:16px;border:2px solid var(--y);background:transparent}.tsel button.on{background:var(--y);color:#14351f}.etab{margin:4px 0 12px}.etab button{min-height:44px;font-size:14px;color:#14351f;white-space:nowrap;padding:0 8px}.etab button:not(.on){background:#fff;color:#14351f}.etab button[disabled]:not(.on){opacity:.45}.tchip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--y);color:#14351f;font-weight:800;font-size:13px;letter-spacing:.04em}.vb input.trav{background:transparent;border-color:transparent;font-weight:700}
+.vb input::placeholder{color:#cfe3d3}.vb input.vz0{border:2px solid var(--y)}#modo{margin:0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;width:max-content}#modo.mv{background:#e8f3ea;color:#2d6a3e}#modo.mg{background:#fff;color:#14351f}#bloq,.ovl{position:fixed;inset:0;z-index:99;background:rgba(10,25,15,.92);display:grid;place-items:center;padding:24px}#bloq[hidden],.ovl[hidden]{display:none}#bloq>div,.ovl>form{background:#fff;border-radius:16px;padding:24px;max-width:380px;width:100%;text-align:center}#bloq b,.ovl b{font-size:20px;display:block;margin-bottom:8px}#bloq>div,.ovl>form,.ovl p,.ovl b,#bloq p,#bloq b{color:#14351f}.ovl p,#bloq p{font-size:16px;font-weight:500}.ovl input{color:#111;background:#fff;border:2px solid #1f5130;font-weight:700}.ovl input::placeholder{color:#5b6b60}.ovl button{color:#14351f!important;font-weight:800;border-color:#1f5130}.ovl .tsel button{border-color:#1f5130;background:#fff}.ovl button.pri{background:var(--y);border-color:var(--y)}#bloq{z-index:100}.vlist .pl small{display:block;font-weight:400;color:var(--mut);font-size:13px}.pin{width:120px;min-height:38px;padding:4px 8px;font-weight:700;text-align:right}.tsel{display:flex;gap:8px;margin:4px 0 14px}.tsel button{flex:1;min-height:46px;font-weight:800;font-size:16px;border:2px solid var(--y);background:transparent}.tsel button.on{background:var(--y);color:#14351f}.etab{margin:4px 0 12px;flex-wrap:wrap}.etab button{min-height:44px;font-size:14px;color:#14351f;white-space:nowrap;padding:0 8px}.etab button:not(.on){background:#fff;color:#14351f}.etab button[disabled]:not(.on){opacity:.45}.tchip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--y);color:#14351f;font-weight:800;font-size:13px;letter-spacing:.04em}.vb input.trav{background:transparent;border-color:transparent;font-weight:700}
 .top h1{font-size:clamp(32px,6vw,48px);text-align:center;font-style:italic;font-weight:900;letter-spacing:.01em;color:#e6e3d8;text-shadow:0 2px 6px rgba(0,0,0,.35)}
 .hb{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start}.hb .col{display:grid;gap:8px}
 .hb #pvv{background:transparent;color:#fff;border-color:#ffffff55}
@@ -200,7 +200,7 @@ const vNm=id=>id?(up(vend[id]||names[id])||'VENDEDOR'):'SEM VENDEDOR';
 function aviso(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>t.style.display='none',5000)}
 
 /* ---------- preço e regras ---------- */
-const CAT=['Herbicida','Fungicida','Inseticida','Nutrição','Óleos e adjuvantes','Biológicos','Outro'];
+const CAT=['Herbicida','Fungicida','Inseticida','Nutrição','Óleos e adjuvantes','Biológicos','Sementes','Outro'];let grpA='prod',pkSem=false;const isSem=p=>(p&&p.cat)==='Sementes',noGrp=p=>grpA==='sem'?isSem(p):!isSem(p);
 const ST={rascunho:'Cotação',aguardando:'Aguardando gestor',aprovada:'Aprovada pelo gestor',recusada:'Recusada pelo gestor',enviada:'Enviada ao produtor',ganha:'Pedido',perdida:'Perdida'};
 const ABERTA=['rascunho','aguardando','aprovada','recusada','enviada'];
 const MOT=['Preço','Prazo','Comprou de outro fornecedor','Desistiu da compra','Sem estoque','Outro'];
@@ -335,13 +335,13 @@ function renderCli(){
 
 /* ---------- produtos e regras ---------- */
 function renderPro(){
- const g=gest(),VS=vencs(),e=pEd||{cat:'Herbicida',un:'L',precos:{}};
+ const g=gest(),VS=vencs(),e=pEd||(grpA==='sem'?{cat:'Sementes',un:'sc',precos:{}}:{cat:'Herbicida',un:'L',precos:{}});
  if(!ptz||!VS.includes(ptz))ptz=VS.includes(B())?B():VS[0];
  const ord=(a,b)=>(CAT.indexOf(a.cat)-CAT.indexOf(b.cat))||String(a.nome).localeCompare(String(b.nome),'pt-BR');
  const FV=[...new Set([...VS,...pzs(e)])].sort();
- const L=prods.filter(p=>g||p.ativo!==false).sort(ord);
- const tsel=`<div class="tsel" role="group" aria-label="Tabela de preços">${['safra','safrinha'].map(t=>`<button type="button" data-tsel="${t}" class="${t===tabA?'on':''}">${TABS[t]}</button>`).join('')}</div>`;
- $('#vPro').innerHTML=(g?tsel+`<form class="frm" id="rf"><h3>Regras da cotação</h3>
+ const L=prods.filter(p=>(g||p.ativo!==false)&&noGrp(p)).sort(ord),SM=grpA==='sem';
+ const tsel=`<div class="tsel" role="group" aria-label="Tabela de preços">${['safra','safrinha'].map(t=>`<button type="button" data-tsel="${t}" class="${!SM&&t===tabA?'on':''}">${TABS[t]}</button>`).join('')}<button type="button" data-tgrp="sem" class="${SM?'on':''}">Sementes</button></div>`+(SM?`<div class="tsel" role="group" aria-label="Tabela de sementes">${['safra','safrinha'].map(t=>`<button type="button" data-tsel2="${t}" class="${t===tabA?'on':''}">Semente ${TABS[t]}</button>`).join('')}</div>`:'');
+ $('#vPro').innerHTML=(g?tsel+(SM?`<p class="hint" style="margin:0 0 12px">Tabela <b>Semente ${TABS[tabA]}</b>. Prazo padrão, juros e desconto máximo são os mesmos da tabela ${TABS[tabA]}. As sementes aparecem para o vendedor no botão <b>SEMENTES</b> da cotação.</p>`:'')+(SM?'':`<form class="frm" id="rf"><h3>Regras da cotação</h3>
   <label>Prazo padrão (${TABS[tabA]})<select name="base">${VS.map(v=>`<option value="${v}" ${v===B()?'selected':''}>${dBR(v)}</option>`).join('')}</select></label>
   <label>Juros por mês (%)<input name="taxa" inputmode="decimal" value="${esc(fN(cfg.taxa))}"></label>
   <label>Desconto máximo sem o gestor (${TABS[tabA]}) (%)<input name="desc" inputmode="decimal" value="${esc(fN(dMax()))}"></label>
@@ -349,16 +349,16 @@ function renderPro(){
   <label>WhatsApp do gestor<input name="wa" inputmode="tel" value="${esc(fTel(cfg.wa))}"></label>
   <div class="full acts"><button type="submit" class="pri">Salvar regras</button>${LOCALG?'':'<button type="button" id="gProg">Baixar programa do vendedor (HTML)</button>'}</div>
   <p class="hint full">O programa do vendedor é um arquivo que abre no navegador do celular, sem o Claude. Ele leva os produtos e preços de hoje, sem custo e sem estoque. Quando mudar a tabela, baixe de novo e mande para a equipe.</p>
-  <p class="hint full">O preço de cada prazo vem da tabela. Produto sem preço num prazo usa o prazo mais próximo da tabela, corrigido em ${fN(cfg.taxa)}% por mês.</p></form>
- ${(()=>{const VL=Object.values(vinf).filter(v=>v.id!==me&&!v.excluido&&v.nome).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));
+  <p class="hint full">O preço de cada prazo vem da tabela. Produto sem preço num prazo usa o prazo mais próximo da tabela, corrigido em ${fN(cfg.taxa)}% por mês.</p></form>`)+`
+ ${SM?'':(()=>{const VL=Object.values(vinf).filter(v=>v.id!==me&&!v.excluido&&v.nome).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));
   return `<div class="frm" style="margin-top:16px;display:block"><h3>Vendedores</h3>${VL.length?`<div class="pls vlist">${VL.map(v=>{const n=cots.filter(x=>x.vendedorId===v.id).length;return `<div class="pl"><b>${esc(v.nome)}<small>${n} cotação(ões)/pedido(s)${v.inativo?' · inativo':''}</small></b><span class="acts"><button type="button" data-vat="${esc(v.id)}" style="min-height:36px;padding:0 14px;color:#fff;border-color:transparent;background:${v.inativo?'#b3261e':'#2f6b3d'}">${v.inativo?'Inativo':'Ativo'}</button><button type="button" class="del${vdel===v.id?' conf':''}" data-vdel="${esc(v.id)}">${vdel===v.id?'Confirmar':'Excluir'}</button></span></div>`}).join('')}</div>`:'<p class="vz">Nenhum vendedor ainda. Eles aparecem aqui quando mandam a primeira cotação.</p>'}
   <p class="hint">Toque em <b>Ativo</b>/<b>Inativo</b> para ligar ou desligar o vendedor. Vendedor inativo não consegue mais fazer cotações e o que ele mandar não chega para você. <b>Excluir</b> desliga o vendedor e tira ele desta lista; as cotações e pedidos que ele já fez continuam com você.</p></div>`})()}
- <form class="frm" id="pf" style="margin-top:16px"><h3>${pEd&&pEd.id?'Editar produto':'Novo produto'}</h3>
-  <label>Nome comercial *<input name="nome" required value="${esc(e.nome)}" placeholder="GLIFA 720"></label>
-  <label>Princípio ativo<input name="pa" value="${esc(e.pa)}" placeholder="GLIFOSATO 720"></label>
-  <label>Tipo<select name="cat">${CAT.map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+ <form class="frm" id="pf" style="margin-top:16px"><h3>${SM?(pEd&&pEd.id?'Editar semente':'Nova semente — '+TABS[tabA]):(pEd&&pEd.id?'Editar produto':'Novo produto')}</h3>
+  <label>${SM?'Cultivar *':'Nome comercial *'}<input name="nome" required value="${esc(e.nome)}" placeholder="${SM?'BRASMAX OLIMPO IPRO':'GLIFA 720'}"></label>
+  <label>${SM?'Cultura / tecnologia':'Princípio ativo'}<input name="pa" value="${esc(e.pa)}" placeholder="${SM?'SOJA IPRO':'GLIFOSATO 720'}"></label>
+  <label>Tipo<select name="cat">${CAT.filter(c=>SM?c==='Sementes':c!=='Sementes').map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select></label>
   <label>Unidade<select name="un">${['L','kg','sc','un'].map(u=>`<option ${u===e.un?'selected':''}>${u}</option>`).join('')}</select></label>
-  <label>Embalagem<input name="emb" value="${esc(e.emb)}" placeholder="20"></label>
+  <label>Embalagem<input name="emb" value="${esc(e.emb)}" placeholder="${SM?'1':'20'}"></label>
   <label>Custo (R$ por unidade)<input name="custo" inputmode="decimal" value="${nm(e.custo)>0?esc(vIn(nm(e.custo))):''}"></label>
   <label>Vencimento do custo<input name="custoVenc" type="date" value="${esc(e.custoVenc)}"></label>
   <label>Estoque<input name="estoque" inputmode="decimal" value="${e.estoque!=null&&e.estoque!==''?esc(vIn(nm(e.estoque))):''}" placeholder="vazio = sem limite"></label>
@@ -409,7 +409,7 @@ function drawEd(){
   <label>Válida até<input id="eValid" data-dt inputmode="numeric" placeholder="DD/MM/AAAA" ${dis} value="${ed.valid?esc(dBR(ed.valid)):''}"></label>
   <label>Cobrar retorno em<input id="eRet" data-dt inputmode="numeric" placeholder="DD/MM/AAAA" value="${ed.retorno?esc(dBR(ed.retorno)):''}"></label>
  </div>
- <div class="tsel etab">${['safra','safrinha'].map(x=>`<button type="button" data-etab="${x}" class="${tabDe(ed)===x?'on':''}" ${dis}>TABELA ${TABS[x].toUpperCase()}</button>`).join('')}</div>
+ <div class="tsel etab">${['safra','safrinha'].map(x=>`<button type="button" data-etab="${x}" class="${tabDe(ed)===x?'on':''}" ${dis}>TABELA ${TABS[x].toUpperCase()}</button>`).join('')}<button type="button" id="eSem" ${dis} style="flex:1 1 100%;background:#fff;border-color:#2f6b3d">+ SEMENTES (escolher materiais)</button></div>
  <div class="row" style="gap:10px;align-items:end"><label style="flex:1 1 220px;max-width:360px">Prazo de pagamento<select id="eVenc" ${dis}>${[...new Set([...vencs(),ed.venc])].sort().map(v=>`<option value="${v}" ${v===ed.venc?'selected':''}>${dBR(v)}${v===B()?' · padrão':''}</option>`).join('')}</select></label>
  <label style="flex:0 1 150px">Área (ha)<input id="eArea" inputmode="decimal" ${dis} value="${esc(ed.area||'')}" placeholder="opcional"></label></div>
  <p class="hint">O preço vem da tabela da LEMA para o prazo escolhido. O vendedor pode dar até ${fN(dMax())}% de desconto no preço final; abaixo disso, só com o gestor. O volume não passa do estoque.</p>
@@ -434,11 +434,11 @@ function itHTML(it,i,dis){const u=esc(it.un||'un.'),pd=dis||(!gest()&&prod(it.pi
  <div class="inf" data-inf="${i}"></div><p class="hint" data-w="${i}"></p></div>`}
 let sel=new Set(),pq='';
 function drawPick(){
- const q=norm(pq),L=prods.filter(p=>p.ativo!==false&&(!q||norm(p.nome+' '+(p.pa||'')+' '+p.cat).includes(q)));
+ const q=norm(pq),L=prods.filter(p=>p.ativo!==false&&isSem(p)===pkSem&&(!q||norm(p.nome+' '+(p.pa||'')+' '+p.cat).includes(q)));
  const ja=new Set(ed.itens.map(i=>i.pid));
  document.body.classList.add('pko');
- $('#ePick').innerHTML=`<div class="pk" role="dialog" aria-modal="true" aria-label="Escolher produtos"><h3>Escolher produtos</h3><div class="row"><input id="pkQ" placeholder="BUSCAR PRODUTO OU PRINCÍPIO ATIVO" value="${esc(pq)}" style="flex:1 1 240px;width:auto" aria-label="Buscar produto"><button type="button" class="pri" id="pkOk">Adicionar ${sel.size||''} produto(s)</button><button type="button" id="pkX">Cancelar</button></div>
-  <div class="pkl">${CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<h4>${c}</h4>${L.filter(p=>p.cat===c).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).map(p=>`<label class="pki${sel.has(p.id)?' on':''}"><input type="checkbox" data-sel="${esc(p.id)}" ${sel.has(p.id)?'checked':''}><span><b>${esc(p.nome)}</b>${p.pa?' · '+esc(p.pa):''}${ja.has(p.id)?' <small>(já na cotação)</small>':''}</span><small>${brl(tabV(p,B()))}</small></label>`).join('')}`).join('')||'<p class="vz">Nenhum produto encontrado.</p>'}</div></div>`;
+ $('#ePick').innerHTML=`<div class="pk" role="dialog" aria-modal="true" aria-label="${pkSem?'Escolher sementes':'Escolher produtos'}"><h3>${pkSem?'Escolher sementes · '+TABS[tabDe(ed)]:'Escolher produtos'}</h3><div class="row"><input id="pkQ" placeholder="${pkSem?'BUSCAR SEMENTE':'BUSCAR PRODUTO OU PRINCÍPIO ATIVO'}" value="${esc(pq)}" style="flex:1 1 240px;width:auto" aria-label="Buscar produto"><button type="button" class="pri" id="pkOk">Adicionar ${sel.size||''} produto(s)</button><button type="button" id="pkX">Cancelar</button></div>
+  <div class="pkl">${CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<h4>${c}</h4>${L.filter(p=>p.cat===c).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).map(p=>`<label class="pki${sel.has(p.id)?' on':''}"><input type="checkbox" data-sel="${esc(p.id)}" ${sel.has(p.id)?'checked':''}><span><b>${esc(p.nome)}</b>${p.pa?' · '+esc(p.pa):''}${ja.has(p.id)?' <small>(já na cotação)</small>':''}</span><small>${brl(tabV(p,B()))}</small></label>`).join('')}`).join('')||`<p class="vz">${pkSem?'Nenhuma semente na tabela Semente '+TABS[tabDe(ed)]+'.':'Nenhum produto encontrado.'}</p>`}</div></div>`;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ePick')?.innerHTML){$('#ePick').innerHTML='';document.body.classList.remove('pko')}});
 $('#vEd').addEventListener('input',e=>{if(e.target.id==='pkQ'){pq=e.target.value;drawPick();const x=$('#pkQ');x.focus();x.setSelectionRange(x.value.length,x.value.length)}});
@@ -564,7 +564,8 @@ $('#vEd').addEventListener('click',async e=>{const b=e.target.closest('button,a'
  if(b.dataset.pick){const c=clis.find(x=>x.id===b.dataset.pick);if(c){ed.clienteId=c.id;ed.clienteNome=c.nome;ed.tel=fTel(c.tel);$('#eCli').value=c.nome;$('#eTel').value=ed.tel;$('#eSug').innerHTML='';calc()}return}
  if(b.id==='eVolta'||b.id==='eVolta2'){document.body.classList.remove('pko');ed=null;show(tab);return}
  if(b.dataset.rm){sync();ed.itens.splice(+b.dataset.rm,1);drawEd();return}
- if(b.id==='eMul'){sync();sel=new Set();pq='';drawPick();return}
+ if(b.id==='eMul'){sync();sel=new Set();pq='';pkSem=false;drawPick();return}
+ if(b.id==='eSem'){if(trava())return;sync();if(!prods.some(p=>p.ativo!==false&&isSem(p))){aviso('Ainda não há sementes na tabela Semente '+TABS[tabDe(ed)]+'. O gestor cadastra em Produtos e regras → Sementes.');return}sel=new Set();pq='';pkSem=true;drawPick();return}
  if(b.id==='pkX'){$('#ePick').innerHTML='';document.body.classList.remove('pko');return}
  if(b.dataset.etab){const nt=b.dataset.etab;if(nt===tabDe(ed)||trava())return;sync();setTab(nt);ed.tab=nt;const v=B(),fora=[],nz=x=>norm(x).replace(/\s+wg$/,'');
   ed.venc=v;ed.itens=ed.itens.filter(i=>i.pid).map(it=>{const o=prod(it.pid),np=prods.find(p=>p.id===it.pid)||prods.find(p=>o&&nz(p.nome)===nz(o.nome));if(!np){fora.push(it.prod);return null}const d=nm(it.desc),dd=gest()?d:Math.min(d,dMax(nt));return {...it,pid:np.id,prod:np.nome,un:np.un,venc:v,preco:vIn(tabV(np,v)*(1-dd/100)),desc:vIn(dd),precoAprov:'',aprovVenc:''}}).filter(Boolean);
@@ -779,7 +780,9 @@ $('#vCli').addEventListener('submit',async e=>{e.preventDefault();const f=Object
  try{await db.doc('clientes/'+c.id).set(c);cEd=null;e.target.reset();aviso('Cliente salvo');renderCli()}catch(err){aviso('Não foi possível salvar: '+(err?.message||err))}});
 $('#vCli').addEventListener('change',e=>{if(e.target.id==='cimp'){const f=e.target.files[0];e.target.value='';if(f)impCli(f)}});
 $('#vPro').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.tsel){setTab(b.dataset.tsel);ptz='';pEd=null;pdl=null;renderPro();return}
+ if(b.dataset.tsel){grpA='prod';setTab(b.dataset.tsel);ptz='';pEd=null;pdl=null;renderPro();return}
+ if(b.dataset.tgrp){grpA='sem';ptz='';pEd=null;pdl=null;renderPro();return}
+ if(b.dataset.tsel2){grpA='sem';setTab(b.dataset.tsel2);ptz='';pEd=null;pdl=null;renderPro();return}
  if(b.id==='gProg'){gerarProgVendedor();return}
  if(b.id==='pexp'){exportarTabela();return}
  if(b.id==='penv'){NUV&&NUV.enviarTab().then(()=>renderPro());return}
@@ -824,23 +827,23 @@ async function impCli(f){
   aviso(`${n} cliente(s) novo(s) e ${a} atualizado(s)`);
  }catch(err){aviso('Não consegui ler a planilha: '+(err?.message||err))}
 }
-const catDe=t=>{t=norm(t);if(!t)return '';if(t.includes('biolog'))return 'Biológicos';if(t.includes('adjuv')||t.includes('oleo'))return 'Óleos e adjuvantes';if(t.includes('nutri')||t.includes('especialid')||t.includes('fertil'))return 'Nutrição';if(t.startsWith('herb'))return 'Herbicida';if(t.startsWith('fung'))return 'Fungicida';if(t.startsWith('inset')||t.startsWith('acar'))return 'Inseticida';return ''};
+const catDe=t=>{t=norm(t);if(!t)return '';if(t.includes('biolog'))return 'Biológicos';if(t.startsWith('sement'))return 'Sementes';if(t.includes('adjuv')||t.includes('oleo'))return 'Óleos e adjuvantes';if(t.includes('nutri')||t.includes('especialid')||t.includes('fertil'))return 'Nutrição';if(t.startsWith('herb'))return 'Herbicida';if(t.startsWith('fung'))return 'Fungicida';if(t.startsWith('inset')||t.startsWith('acar'))return 'Inseticida';return ''};
 const isD=v=>Object.prototype.toString.call(v)==='[object Date]';
 const dIso=v=>{if(isD(v)&&!isNaN(v)){const d=new Date(v.getTime()+432e5);return ymd(d)}if(typeof v==='number'&&v>20000){const d=new Date(Math.round((v-25569)*864e5)+432e5);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())}const m=/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(String(v||''));if(m){let y=+m[3];if(y<100)y+=2000;return y+'-'+p2(m[2])+'-'+p2(m[1])}return ''};
 async function exportarTabela(){
  const dl=await window.claude?.use?.('downloads');if(!dl){aviso('Baixar arquivos só funciona com o programa aberto no Claude.');return}
  let EJ;try{EJ=await loadEJ()}catch(e){aviso('Não consegui carregar o gerador de Excel. Verifique a internet.');return}
- const P=prods.filter(p=>p.ativo!==false),modelo=!P.length;
+ const SM=grpA==='sem',NT=(SM?'Sementes_':'')+TABS[tabA],NM=(SM?'SEMENTES ':'')+TABS[tabA].toUpperCase(),P=prods.filter(p=>p.ativo!==false&&noGrp(p)),modelo=!P.length;
  let D=[...new Set(P.flatMap(p=>Object.keys(p.precos||{})))].filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
  if(!D.length){const b=pD(B()),L=[];for(let i=-4;i<=0;i++)L.push(ymd(new Date(b.getFullYear(),b.getMonth()+i,b.getDate())));D=L}
  const wb=new EJ.Workbook(),ws=wb.addWorksheet('Tabela de preços',{views:[{state:'frozen',ySplit:3}]});
  const H=['Nome comercial','Princípio ativo','Categoria','Unidade','Embalagem',...D.map(d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd))}),'Custo','Venc. custo','Estoque'];
  const nc=H.length,verde='FF1F5130',claro='FFE8F3EA';
- ws.mergeCells(1,1,1,nc);const t=ws.getCell(1,1);t.value='TABELA DE PREÇOS LEMA — '+TABS[tabA].toUpperCase()+' — exportada em '+dBR(hoje());t.font={bold:true,size:14,color:{argb:verde}};
+ ws.mergeCells(1,1,1,nc);const t=ws.getCell(1,1);t.value='TABELA DE PREÇOS LEMA — '+NM+' — exportada em '+dBR(hoje());t.font={bold:true,size:14,color:{argb:verde}};
  ws.getRow(2).values=[modelo?'MODELO: preencha uma linha por produto, abaixo da categoria certa. As datas do título são os prazos de pagamento (pode trocar ou acrescentar datas). Basta o preço de um prazo; os outros são calculados. Custo, venc. custo e estoque são opcionais.':'Preços em R$ por unidade. As colunas com datas são os prazos de pagamento. Altere só os valores e importe de volta no programa.'];ws.getRow(2).font={italic:true,size:9,color:{argb:'FF666666'}};
  const hr=ws.getRow(3);hr.values=H;hr.eachCell((c,i)=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:verde}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true};if(i>5&&i<=5+D.length)c.numFmt='dd/mm/yyyy'});hr.height=30;
  const fmt='"R$" #,##0.00';
- for(const cat of CAT){const L=P.filter(p=>(p.cat||'Outro')===cat).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));if(!L.length&&!modelo)continue;
+ for(const cat of CAT.filter(c=>SM?c==='Sementes':c!=='Sementes')){const L=P.filter(p=>(p.cat||'Outro')===cat).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));if(!L.length&&!modelo)continue;
   if(modelo&&cat==='Outro')continue;
   if(modelo){const cr=ws.addRow(['▸ '+cat.toUpperCase()]);ws.mergeCells(cr.number,1,cr.number,nc);cr.getCell(1).font={bold:true,color:{argb:verde}};cr.getCell(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:claro}};for(let k=0;k<6;k++){const r=ws.addRow([]);for(let i=6;i<=6+D.length;i++)r.getCell(i).numFmt=fmt;r.getCell(7+D.length).numFmt='dd/mm/yyyy'}continue}
   const cr=ws.addRow(['▸ '+cat.toUpperCase()]);ws.mergeCells(cr.number,1,cr.number,nc);cr.getCell(1).font={bold:true,color:{argb:verde}};cr.getCell(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:claro}};
@@ -849,8 +852,8 @@ async function exportarTabela(){
  ws.columns.forEach((c,i)=>{c.width=i===0?30:i===1?34:i<5?13:14});
  if(modelo){const ex=wb.addWorksheet('Exemplo de preenchimento');ex.addRow(['Exemplo (esta aba não é importada):']).font={bold:true};ex.addRow(['Nome comercial','Princípio ativo','Categoria','Unidade','Embalagem',...D.map(dBR),'Custo','Venc. custo','Estoque']).font={bold:true};ex.addRow(['▸ HERBICIDA']);
   ex.addRow(['GLIFA 720','GLIFOSATO 720','Herbicida','L','20',...D.map((d,i)=>i===D.length-1?'34,00':''),'27,00','01/09/2027','']);ex.addRow(['▸ FUNGICIDA']);ex.addRow(['NOME DO PRODUTO','PRINCÍPIO ATIVO','Fungicida','L','5',...D.map((d,i)=>i===D.length-1?'150,00':''),'','','']);
-  ex.addRow([]);['Unidade: L (litro), kg, sc (saco) ou un (unidade).','Embalagem: só o número (ex.: 20 para galão de 20 L).','Categoria: Herbicida, Fungicida, Inseticida, Nutrição, Óleos e adjuvantes, Biológicos.','Não mude os títulos. Para importar: Produtos e regras → escolha a tabela (Safra ou Safrinha) → Importar tabela de preços.'].forEach(t=>ex.addRow([t]));ex.columns.forEach((c,i)=>{c.width=i===0?30:i===1?30:14})}
- try{const buf=await wb.xlsx.writeBuffer();await dl.save({filename:(modelo?'Modelo_Tabela_Precos_':'Tabela_Precos_')+TABS[tabA]+'_LEMA_'+hoje().split('-').reverse().join('-')+'.xlsx',data:new Uint8Array(buf)});aviso(modelo?'Modelo da tabela '+TABS[tabA]+' baixado. Preencha os produtos e importe com a '+TABS[tabA]+' selecionada.':'Tabela '+TABS[tabA]+' exportada. Altere os preços no Excel e importe de volta com a '+TABS[tabA]+' selecionada.')}catch(e){aviso(e&&e.code==='user_cancelled'?'Cancelado.':'Não foi possível baixar: '+(e?.message||e))}
+  ex.addRow([]);['Unidade: L (litro), kg, sc (saco) ou un (unidade).','Embalagem: só o número (ex.: 20 para galão de 20 L).','Categoria: Herbicida, Fungicida, Inseticida, Nutrição, Óleos e adjuvantes, Biológicos ou Sementes.','Não mude os títulos. Para importar: Produtos e regras → escolha a tabela (Safra ou Safrinha) → Importar tabela de preços.'].forEach(t=>ex.addRow([t]));ex.columns.forEach((c,i)=>{c.width=i===0?30:i===1?30:14})}
+ try{const buf=await wb.xlsx.writeBuffer();await dl.save({filename:(modelo?'Modelo_Tabela_Precos_':'Tabela_Precos_')+NT+'_LEMA_'+hoje().split('-').reverse().join('-')+'.xlsx',data:new Uint8Array(buf)});aviso(modelo?'Modelo da tabela '+NM+' baixado. Preencha e importe com a mesma tabela selecionada.':'Tabela '+NM+' exportada. Altere os preços no Excel e importe de volta com a mesma tabela selecionada.')}catch(e){aviso(e&&e.code==='user_cancelled'?'Cancelado.':'Não foi possível baixar: '+(e?.message||e))}
 }
 async function impPro(f){
  if(!window.XLSX){aviso('O leitor de Excel não carregou. Recarregue a página.');return}
@@ -869,9 +872,9 @@ async function impPro(f){
    const ex=prods.find(p=>norm(p.nome)===norm(nome));
    const precos={...(ex?.precos||{})};for(const [d,i] of dc)if(nm(r[i])>0)precos[d]=r2(nm(r[i]));
    if(!dc.length&&iP>=0&&nm(r[iP])>0)precos[B()]=r2(nm(r[iP]));
-   const cat=catDe(pa)||catDe(iT>=0?r[iT]:'')||sec||ex?.cat||'Outro';
+   const cat=grpA==='sem'?'Sementes':(catDe(pa)||catDe(iT>=0?r[iT]:'')||sec||ex?.cat||'Outro');if(grpA!=='sem'&&cat==='Sementes')continue;
    const uu=norm(iU>=0?r[iU]:''),dose=norm(iD>=0?r[iD]:'');
-   const un=uu?(uu.startsWith('k')?'kg':uu.startsWith('s')?'sc':uu.startsWith('u')?'un':'L'):(ex?.un||(/\d\s*(gr|g|kg)\s*\/\s*h/.test(dose)?'kg':'L'));
+   const un=uu?(uu.startsWith('k')?'kg':uu.startsWith('s')?'sc':uu.startsWith('u')?'un':'L'):(ex?.un||(grpA==='sem'?'sc':/\d\s*(gr|g|kg)\s*\/\s*h/.test(dose)?'kg':'L'));
    const p={...(ex||{id:uid('p'),criado:new Date().toISOString(),ativo:true,estoque:'',tab:tabA}),nome,pa:pa||ex?.pa||'',cat,un,emb:iE>=0&&String(r[iE]).trim()!==''?String(r[iE]).trim():(ex?.emb||''),precos,
     custo:iC>=0&&nm(r[iC])>0?r2(nm(r[iC])):(ex?.custo||''),custoVenc:iV>=0?(dIso(r[iV])||ex?.custoVenc||''):(ex?.custoVenc||'')};
    if(iS>=0&&String(r[iS]).trim()!=='')p.estoque=nm(r[iS]);
@@ -880,7 +883,7 @@ async function impPro(f){
   aviso('Gravando '+ops.length+' produto(s)…');
   for(const p of ops)await db.doc('produtos/'+p.id).set(clone(p));
   if(document.activeElement)document.activeElement.blur();renderPro();
-  aviso(`${n} produto(s) novo(s) e ${a} atualizado(s) na tabela ${TABS[tabA]}`);
+  aviso(`${n} ${grpA==='sem'?'semente(s) nova(s)':'produto(s) novo(s)'} e ${a} atualizado(s) na tabela ${grpA==='sem'?'Semente ':''}${TABS[tabA]}`);
  }catch(err){aviso('Não consegui ler a planilha: '+(err?.message||err))}
 }
 
@@ -1021,6 +1024,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 10:08</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 11:06</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
