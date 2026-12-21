@@ -963,7 +963,7 @@ if((LOCAL||LOCALG)&&!window.claude){
  }
  const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const MT=n=>/\.xlsx$/i.test(n)?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':/\.html?$/i.test(n)?'text/html':/\.pdf$/i.test(n)?'application/pdf':/\.json$/i.test(n)?'application/json':'application/octet-stream';
- const shareArq=async f=>{try{await navigator.share({files:[f],title:f.name});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'falhou'}};
+ const shareArq=async f=>{try{await navigator.share({files:[f]});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'falhou'}};
  const ldl={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data],{type:MT(filename)});
   if(IOS&&navigator.canShare){const f=new File([b],filename,{type:MT(filename)});if(navigator.canShare({files:[f]})){
    const r=await shareArq(f);if(r==='ok'||r==='cancel')return;
