@@ -103,6 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .fb{position:relative;overflow:hidden}.fb input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 <main>
+ <section id="vAv" aria-live="polite"></section>
  <nav class="tabs" aria-label="Seções"><button type="button" data-tab="cot" aria-pressed="true">Início</button><button type="button" data-tab="cli" aria-pressed="false">Clientes</button><button type="button" data-tab="pro" aria-pressed="false">Produtos e regras</button></nav>
  <section id="vCot"></section>
  <section id="vCli" hidden></section>
@@ -156,12 +157,15 @@ body.pko{overflow:hidden}.pkl h4{margin:10px 0 2px;color:var(--g2);font-size:15p
 #docQ .tw{overflow-x:auto}#docQ table{width:100%;border-collapse:collapse;margin-top:6px}#docQ th{background:#1f4d2b;color:#fff;text-align:left;padding:6px 7px;font-size:12px}#docQ td{padding:6px 7px;border-bottom:1px solid #e3e7e1;color:#111}#docQ td.n,#docQ th.n{text-align:right;white-space:nowrap}@media(max-width:560px){#docQ{padding:14px 10px;font-size:13px}#docQ th,#docQ td{padding:5px 4px;font-size:12px}#docQ .cab img{height:44px}#docQ .cab h2{font-size:19px}}#docQ tr.cat td{background:#e8f3ea;color:#1f4d2b;font-weight:800}
 #docQ .tot{margin-top:12px;display:flex;justify-content:flex-end}#docQ .tot div{background:#fff3cc;border:2px solid #e8b02a;border-radius:8px;padding:8px 14px;font-size:17px;font-weight:800;color:#111}#docQ .obs{margin-top:10px;color:#333}
 @media print{body.verq>*:not(#verQ){display:none!important}body.verq{background:#fff}#verQ{position:static;background:#fff;padding:0;overflow:visible}#verQ .tb{display:none}#docQ{max-width:none;padding:0;font-size:10pt}#docQ .cab img{height:46px}#docQ .cab h2{font-size:16pt}#docQ th,#docQ td{font-size:10pt;padding:4px 6px}#docQ .tot div{font-size:10pt}#docQ .dados span{font-size:8pt}@page{margin:12mm}#docQ,#docQ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.cliL{margin-top:12px;border-radius:12px;background:#14351f;overflow:hidden}.cliR{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.15)}.cliR:last-child{border-bottom:0}.cliR b{color:#fff;font-size:16px;display:block}.cliR .cliV{color:#e8b02a;font-size:13px;font-weight:700;display:block}.cliR .cliT{color:#fff;font-size:14px;display:block;opacity:.9}.cliR .acts{display:flex;gap:8px;margin:0;flex-wrap:wrap;justify-content:flex-end}.cliR button{min-height:38px;padding:0 14px;background:#e8b02a;border:2px solid #e8b02a;color:#1b1404;font-weight:800}.cliR button[data-cdelok]{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important}
+.cliB{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.cliCk{display:flex;align-items:center;gap:8px;font-weight:800;color:#14351f}.cliB button{min-height:40px}.cliN{display:flex;align-items:center;gap:12px;cursor:pointer;flex:1;min-width:0}.cliN input,.cliCk input{width:22px;height:22px;min-height:0;accent-color:#e8b02a;flex:none}
+.avz{background:#14351f;border:3px solid #e8b02a;border-radius:14px;padding:14px 16px;margin:0 0 16px;color:#fff}.avz h2{margin:0 0 4px;font-size:18px;color:#e8b02a}.avz p{margin:0 0 10px;color:#fff;font-size:14px}.avR{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}.avR b{color:#fff;display:block;font-size:16px}.avR small{color:#e8e2c6;font-size:13px}.avR .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0}.avR button{min-height:40px;padding:0 14px;background:#fff;color:#14351f;border:2px solid #fff;font-weight:800}.avR button.pri{background:#e8b02a;border-color:#e8b02a;color:#1b1404}
 </style>
  <section id="vEd" hidden></section>
 </main>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-21","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
+<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-22","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
 <script>
 {
 const LOCALG=!!(window.__LEMA_LOCAL__&&window.__LEMA_LOCAL__.gestor),LOCAL=!!window.__LEMA_LOCAL__&&!LOCALG;
@@ -174,7 +178,7 @@ const hoje=()=>ymd(new Date());
 const pD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):new Date()};
 const addD=(s,n)=>{const d=pD(s);d.setDate(d.getDate()+n);return ymd(d)};
 const addU=(s,n)=>{const d=pD(s);while(n>0){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n--}return ymd(d)};
-const VAL=6,RET=4;
+const VAL=7,RET=4;
 const isoBR=v=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(v||'').trim());if(!m)return '';const d=new Date(+m[3],m[2]-1,+m[1]);return d.getDate()==+m[1]&&d.getMonth()==m[2]-1?ymd(d):''};
 const fDt=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,8);return d.length>4?d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4):d.length>2?d.slice(0,2)+'/'+d.slice(2):d};
 const fTel=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);if(!d)return '';if(d.length<3)return '('+d;const a=d.slice(0,2),r=d.slice(2);if(!r)return '('+a+') ';const k=r.length>8?5:4;return `(${a}) ${r.length>k?r.slice(0,k)+'-'+r.slice(k):r}`};
@@ -308,22 +312,24 @@ function renderCot(){
 }
 
 /* ---------- pedidos realizados ---------- */
-let pdq='',pmode='ped',pdel=null,pdv='';
+let pdq='',pmode='ped',pdel=null,pdv='',pcli=null;const doCli=(x,c)=>x.clienteId===c.id||norm(x.clienteNome)===norm(c.nome);
 function renderPed(){
  const C=pmode==='cot',A=pmode==='apr',q=norm(pdq);
  const vids=gest()?[...new Set(cots.map(x=>x.vendedorId||''))].sort((a,b)=>vNm(a).localeCompare(vNm(b),'pt-BR')):[];if(pdv&&!vids.includes(pdv))pdv='';
- const L=meus().filter(x=>(!pdv||(x.vendedorId||'')===pdv)&&(A?x.status==='aguardando':C?!x.pedidoNum:!!x.pedidoNum)&&(!q||norm(x.clienteNome+' '+x.num+' '+(x.itens||[]).map(i=>i.prod).join(' ')).includes(q))).sort((a,b)=>String(C||A?(b.atualizado||''):(b.pedidoEm||'')).localeCompare(String(C||A?(a.atualizado||''):(a.pedidoEm||''))));
+ const L=meus().filter(x=>(!pcli||doCli(x,pcli))&&(!pdv||(x.vendedorId||'')===pdv)&&(A?x.status==='aguardando':C?!x.pedidoNum:!!x.pedidoNum)&&(!q||norm(x.clienteNome+' '+x.num+' '+(x.itens||[]).map(i=>i.prod).join(' ')).includes(q))).sort((a,b)=>String(C||A?(b.atualizado||''):(b.pedidoEm||'')).localeCompare(String(C||A?(a.atualizado||''):(a.pedidoEm||''))));
  const tag=x=>x.status==='aguardando'?'<span class="chip s-aguardando" style="margin-left:8px">Com o gestor</span>':x.status==='aprovada'?'<span class="chip s-aprovada" style="margin-left:8px">Aprovada pelo gestor</span>':'';
  $('#vPed').innerHTML=`<div class="eh"><button type="button" id="pdV">← Voltar</button></div>
-  <div class="grp" style="margin-top:12px"><h2>${A?'Para aprovar':C?'Cotações realizadas':'Pedidos realizados'}</h2>
+  <div class="grp" style="margin-top:12px"><h2>${A?'Para aprovar':C?'Cotações realizadas':'Pedidos realizados'}${pcli?' · '+esc(pcli.nome):''}</h2>${pcli?`<p class="hint" style="margin:0 0 10px">Mostrando só ${C?'as cotações':'os pedidos'} deste cliente. <button type="button" id="pcliX" style="min-height:36px;margin-left:6px">Ver ${C?'cotações':'pedidos'} de todos os clientes</button></p>`:''}
   ${gest()&&vids.length?`<div class="bar" style="grid-template-columns:minmax(0,1fr);margin-bottom:8px"><select id="pdVd" aria-label="Vendedor"><option value="">TODOS OS VENDEDORES</option>${vids.map(v=>`<option value="${esc(v)}"${v===pdv?' selected':''}>${esc(vNm(v))}</option>`).join('')}</select></div>`:''}
   ${A?'':`<div class="bar" style="grid-template-columns:minmax(0,1fr)"><input id="pdQ" placeholder="BUSCAR PRODUTOR OU PRODUTO" value="${esc(pdq)}" aria-label="Buscar"></div>`}
   ${L.length?`<div class="pls">${L.map(x=>`<div class="pl"><b>${esc(x.clienteNome)}${C&&!A?tag(x):''}${gest()?`<small style="display:block;font-weight:400;color:var(--mut);font-size:13px">${esc(vNm(x.vendedorId))}</small>`:''}</b>${!C&&!A?`<span class="plv">${brl(tot(x))}</span>`:''}<span class="acts">${A?'':`<button type="button" class="pri" data-pb="${esc(x.id)}">Baixar</button>`}<button type="button" ${A?'class="pri" ':''}data-pa="${esc(x.id)}">Abrir</button>${C||(!A&&gest())?`<button type="button" class="del${pdel===x.id?' conf':''}" data-pd="${esc(x.id)}">${pdel===x.id?'Confirmar':'Excluir'}</button>`:''}</span></div>`).join('')}</div>`:`<p class="vz">${A?'Nenhuma cotação esperando aprovação.':C?'Nenhuma cotação gravada ainda.':'Nenhum pedido realizado ainda.'}</p>`}</div>`;
 }
 
 /* ---------- clientes ---------- */
+let cvd='';const cVend=c=>c.vendedorId&&c.vendedorId!==me&&(vend[c.vendedorId]||names[c.vendedorId])?c.vendedorId:'__g';
+const cliFilt=()=>{const q=norm(cq);return meusCli().filter(c=>(!q||norm([c.nome,c.cidade,c.fazenda,c.tel].join(' ')).includes(q))&&(!cvd||!gest()||cVend(c)===cvd))};
 function renderCli(){
- const q=norm(cq),L=meusCli().filter(c=>!q||norm([c.nome,c.cidade,c.fazenda,c.tel].join(' ')).includes(q));
+ const L=cliFilt(),VS=gest()?[...new Set(meusCli().map(cVend))].sort((a,b)=>a==='__g'?1:b==='__g'?-1:vNm(a).localeCompare(vNm(b),'pt-BR')):[];if(cvd&&!VS.includes(cvd))cvd='';
  const e=cEd||{};
  $('#vCli').innerHTML=`<form class="frm" id="cf"><h3>${cEd&&cEd.id?'Editar cliente':'Novo cliente'}</h3>
   <div class="full"><label>Nome do produtor *<input name="nome" required value="${esc(e.nome)}"></label></div>
@@ -333,12 +339,13 @@ function renderCli(){
   <label>E-mail<input name="email" type="email" value="${esc(e.email)}"></label>
   <div class="full acts"><button type="submit" class="pri">${cEd&&cEd.id?'Salvar':'Cadastrar'}</button>${cEd?'<button type="button" id="cfc">Cancelar</button>':''}<span class="bt fb">Importar clientes (Excel)<input type="file" id="cimp" accept=".xlsx,.xls,.csv"></span></div>
   <p class="hint full">A planilha precisa de uma coluna com o nome do produtor; celular, município, fazenda e e-mail são lidos se existirem. Serve a exportação do Programa de vendas.</p></form>
-  <div class="bar" style="margin-top:16px"><input id="cq" placeholder="Buscar cliente" value="${esc(cq)}" aria-label="Buscar cliente"></div>
-  ${L.length?`<div class="cards" style="margin-top:12px">${L.map(c=>{const qs=cots.filter(x=>x.clienteId===c.id),gan=qs.filter(x=>x.status==='ganha');return `<article class="cd"><div class="h"><h3>${esc(c.nome)}</h3>${gest()&&c.vendedorId?`<span class="chip">${esc(vNm(c.vendedorId))}</span>`:''}</div>
+  <div class="bar" style="margin-top:16px"><input id="cq" placeholder="Buscar cliente" value="${esc(cq)}" aria-label="Buscar cliente">${gest()&&VS.length?`<select id="cVd" aria-label="Filtrar por vendedor"><option value="">TODOS OS VENDEDORES</option>${VS.map(v=>`<option value="${esc(v)}"${v===cvd?' selected':''}>${v==='__g'?'CADASTRADOS PELO GESTOR':esc(vNm(v))}</option>`).join('')}</select>`:''}</div>
+  ${gest()?(L.length?`<div class="cliB"><label class="cliCk"><input type="checkbox" id="cAll" ${L.every(c=>cSel.has(c.id))?'checked':''}> Marcar todos${cq||cvd?' da lista':''}</label>${cSel.size?(cDelM?`<button type="button" id="cDelMok" style="background:#b3261e;color:#fff;border-color:#b3261e">Confirmar: excluir ${cSel.size} cliente(s)</button><button type="button" id="cDelMx">Cancelar</button>`:`<button type="button" class="pri" id="cDelM">Excluir marcados (${cSel.size})</button><button type="button" id="cSelX">Desmarcar</button>`):''}</div><div class="cliL">${L.slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).map(c=>`<div class="cliR"><label class="cliN"><input type="checkbox" data-csel="${esc(c.id)}" ${cSel.has(c.id)?'checked':''} aria-label="Marcar ${esc(c.nome)}"><span><b>${esc(c.nome)}</b><small class="cliT">${esc(fTel(c.tel)||'sem celular')}</small><small class="cliV">${c.vendedorId&&c.vendedorId!==me&&(vend[c.vendedorId]||names[c.vendedorId])?'Vendedor: '+esc(vNm(c.vendedorId)):'Cadastrado pelo gestor'}</small></span></label><span class="acts">${(()=>{const n=cots.filter(x=>x.pedidoNum&&doCli(x,c)).length,nc=cots.filter(x=>!x.pedidoNum&&doCli(x,c)).length;return `<button type="button" data-cped="${esc(c.id)}">Ver pedidos${n?' ('+n+')':''}</button>`})()}<button type="button" data-ced="${esc(c.id)}">Editar</button>${cDel===c.id?`<button type="button" data-cdelok="${esc(c.id)}" style="background:#b3261e;color:#fff;border-color:#b3261e">Confirmar exclusão</button><button type="button" data-cdelx="1">Cancelar</button>`:`<button type="button" data-cdel="${esc(c.id)}">Excluir</button>`}</span></div>`).join('')}</div><p class="hint" style="margin-top:8px">${L.length} cliente(s)</p>`:'<p class="vz">Nenhum cliente cadastrado ainda.</p>'):L.length?`<div class="cards" style="margin-top:12px">${L.map(c=>{const qs=cots.filter(x=>x.clienteId===c.id),gan=qs.filter(x=>x.status==='ganha');return `<article class="cd"><div class="h"><h3>${esc(c.nome)}</h3>${gest()&&c.vendedorId?`<span class="chip">${esc(vNm(c.vendedorId))}</span>`:''}</div>
    <span class="m">${esc([fTel(c.tel)||'sem celular',c.cidade,c.fazenda].filter(Boolean).join(' · '))}</span>
    <span class="m">${qs.length} cotação(ões) · fechado ${brl0(gan.reduce((s,x)=>s+tot(x),0))}</span>
    <div class="acts"><button type="button" data-cnew="${esc(c.id)}" class="pri">Cotar</button><button type="button" data-ced="${esc(c.id)}">Editar</button></div></article>`}).join('')}</div>`:'<p class="vz">Nenhum cliente cadastrado ainda.</p>'}`;
 }
+let cDel=null,cSel=new Set(),cDelM=false;
 
 /* ---------- produtos e regras ---------- */
 function renderPro(){
@@ -740,6 +747,17 @@ async function gerarProgVendedor(){
 }
 $('#impF').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importarArqs(fs)});
 
+let avDel=null;
+const aVencer=()=>meus().filter(q=>!q.pedidoNum&&ABERTA.includes(q.status)&&q.valid&&q.valid<=hoje()).sort((a,b)=>String(a.valid).localeCompare(String(b.valid)));
+function avisosHTML(){const L=aVencer();if(!L.length)return '';
+ return `<div class="avz"><h2>⚠ ${L.length===1?'1 cotação chegou':L.length+' cotações chegaram'} ao 7º dia útil</h2><p>A cotação vale 7 dias úteis. Prosseguir com a cotação (vale mais 7 dias úteis) ou excluir?</p>
+ ${L.map(q=>`<div class="avR"><span><b>${esc(up(q.clienteNome))}</b><small>${gest()?'Vendedor: '+esc(vNm(q.vendedorId))+' · ':''}Cotação ${esc(q.num||'')} · ${brl(tot(q))} · ${q.valid<hoje()?'venceu em':'vence hoje,'} ${dBR(q.valid)}</small></span><span class="acts"><button type="button" data-avo="${esc(q.id)}">Abrir</button><button type="button" class="pri" data-avp="${esc(q.id)}">Prosseguir</button>${avDel===q.id?`<button type="button" data-avdok="${esc(q.id)}" style="background:#b3261e;color:#fff;border-color:#b3261e">Confirmar exclusão</button><button type="button" data-avdx="1">Cancelar</button>`:`<button type="button" data-avd="${esc(q.id)}">Excluir cotação</button>`}</span></div>`).join('')}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('#vAv button');if(!b)return;
+ if(b.dataset.avo){const q=cots.find(x=>x.id===b.dataset.avo);if(q)abrir(q);return}
+ if(b.dataset.avd){avDel=b.dataset.avd;render();return}
+ if(b.dataset.avdx){avDel=null;render();return}
+ if(b.dataset.avdok){const id=b.dataset.avdok;avDel=null;b.disabled=true;await db.doc('cotacoes/'+id).delete();aviso('Cotação excluída.');render();return}
+ if(b.dataset.avp){const q=cots.find(x=>x.id===b.dataset.avp);if(!q)return;b.disabled=true;const agora=new Date().toISOString(),n=clone(q);n.valid=addU(hoje(),VAL);n.atualizado=agora;n.hist=[...(q.hist||[]),{em:agora,por:me||null,acao:'Cotação prorrogada até '+dBR(n.valid)}];await db.doc('cotacoes/'+q.id).set(clone(n));aviso('Cotação prorrogada até '+dBR(n.valid)+'.');render()}});
 /* ---------- eventos gerais ---------- */
 function show(v){
  const isEd=v==='ed';if(!isEd)tab=v;
@@ -751,6 +769,7 @@ function show(v){
 }
 function render(){
  kpis();
+ {const av=$('#vAv');if(av)av.innerHTML=(ed&&!$('#vEd').hidden)||tab==='ped'||(tab==='pro'&&!gest())?'':avisosHTML()}
  if(ed&&!$('#vEd').hidden)return;
  const a=document.activeElement,keep=a&&a.id&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')?{id:a.id,s:a.selectionStart}:null;
  const inForm=a&&a.closest&&a.closest('form');if(inForm)return;
@@ -764,11 +783,12 @@ $('#vNome').addEventListener('change',async e=>{const n=up(e.target.value).repla
   if(!window.__nomeOk&&!confirm('Confirma seu nome completo?\n\n'+n+'\n\nDepois de gravado, o nome não pode ser alterado.')){e.target.value='';return}}
  try{await db.doc('vendedores/'+me).set({id:me,nome:n,atualizado:new Date().toISOString()});vend[me]=n;if(LOCAL&&NUV){NUV.reenviarTudo();NUV.resetBusca();NUV.buscar()}aviso(n?'Nome gravado: '+n+'. Ele vai sair nos documentos e para o gestor.':'Nome apagado.');if(ed&&!$('#vEd').hidden)calc()}catch(err){aviso('Não foi possível salvar o nome: '+(err?.message||err))}});
 $('#busc').addEventListener('click',()=>NUV&&NUV.buscar(true));
-$('#aprv').addEventListener('click',()=>{ed=null;pmode='apr';pdq='';show('ped');scrollTo({top:0})});
-$('#cotsR').addEventListener('click',()=>{ed=null;pmode='cot';pdq='';show('ped');scrollTo({top:$('main').offsetTop-8})});
-$('#peds').addEventListener('click',()=>{ed=null;pmode='ped';pdq='';show('ped');scrollTo({top:$('main').offsetTop-8})});
+$('#aprv').addEventListener('click',()=>{ed=null;pmode='apr';pdq='';pcli=null;show('ped');scrollTo({top:0})});
+$('#cotsR').addEventListener('click',()=>{ed=null;pmode='cot';pdq='';pcli=null;show('ped');scrollTo({top:$('main').offsetTop-8})});
+$('#peds').addEventListener('click',()=>{ed=null;pmode='ped';pdq='';pcli=null;show('ped');scrollTo({top:$('main').offsetTop-8})});
 $('#vPed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.id==='pdV'||b.id==='pdV2'){show(gest()?'cot':'cot');return}
+ if(b.id==='pcliX'){pcli=null;renderPed();return}
+ if(b.id==='pdV'||b.id==='pdV2'){if(pcli){pcli=null;show('cli');return}show(gest()?'cot':'cot');return}
  if(b.dataset.pd){const id=b.dataset.pd;if(pdel!==id){pdel=id;renderPed();return}pdel=null;const ehP=!!(cots.find(x=>x.id===id)||{}).pedidoNum;db.doc('cotacoes/'+id).delete().then(()=>aviso(ehP?(NUV?'Pedido excluído. Ele também sai do programa do vendedor quando o celular dele tiver internet.':'Pedido excluído.'):'Cotação excluída'),err=>aviso('Não foi possível excluir: '+(err?.message||err)));return}
  if(pdel){pdel=null;renderPed()}
  const q=cots.find(x=>x.id===(b.dataset.pa||b.dataset.pb));if(!q)return;
@@ -784,11 +804,19 @@ $('#vCli').addEventListener('input',e=>{if(e.target.id==='cq'){cq=e.target.value
 $('#vCli').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.cnew){const c=clis.find(x=>x.id===b.dataset.cnew);if(c)abrir(null,c)}
  else if(b.dataset.ced){cEd=clone(clis.find(x=>x.id===b.dataset.ced));renderCli();$('#cf').scrollIntoView({behavior:'smooth'})}
- else if(b.id==='cfc'){cEd=null;renderCli()}});
+ else if(b.id==='cfc'){cEd=null;renderCli()}
+ else if(b.dataset.ccot||b.dataset.cped){const c=clis.find(x=>x.id===(b.dataset.ccot||b.dataset.cped));if(c){ed=null;pcli=c;pmode=b.dataset.ccot?'cot':'ped';pdq='';pdv='';show('ped');scrollTo({top:$('main').offsetTop-8})}}
+ else if(b.id==='cDelM'){cDelM=true;renderCli()}
+ else if(b.id==='cDelMx'){cDelM=false;renderCli()}
+ else if(b.id==='cSelX'){cSel.clear();cDelM=false;renderCli()}
+ else if(b.id==='cDelMok'){const ids=[...cSel];cSel.clear();cDelM=false;if(cEd&&ids.includes(cEd.id))cEd=null;b.disabled=true;Promise.all(ids.map(id=>db.doc('clientes/'+id).delete())).then(()=>{aviso(ids.length+' cliente(s) excluído(s). As cotações deles continuam guardadas.');renderCli()})}
+ else if(b.dataset.cdel){cDel=b.dataset.cdel;renderCli()}
+ else if(b.dataset.cdelx){cDel=null;renderCli()}
+ else if(b.dataset.cdelok){const id=b.dataset.cdelok;cDel=null;if(cEd&&cEd.id===id)cEd=null;db.doc('clientes/'+id).delete().then(()=>{aviso('Cliente excluído. As cotações dele continuam guardadas.');renderCli()})}});
 $('#vCli').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const nome=up(f.nome);if(!nome)return;
  const c={...(cEd&&cEd.id?cEd:{id:uid('c'),vendedorId:me||null,criado:new Date().toISOString()}),nome,tel:f.tel.trim(),cidade:up(f.cidade),fazenda:up(f.fazenda),email:f.email.trim()};
  try{await db.doc('clientes/'+c.id).set(c);cEd=null;e.target.reset();aviso('Cliente salvo');renderCli()}catch(err){aviso('Não foi possível salvar: '+(err?.message||err))}});
-$('#vCli').addEventListener('change',e=>{if(e.target.id==='cimp'){const f=e.target.files[0];e.target.value='';if(f)impCli(f)}});
+$('#vCli').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.csel){const id=e.target.dataset.csel;e.target.checked?cSel.add(id):cSel.delete(id);cDelM=false;renderCli();return}if(e.target.id==='cVd'){cvd=e.target.value;cDelM=false;renderCli();return}if(e.target.id==='cAll'){const L=cliFilt();L.forEach(c=>e.target.checked?cSel.add(c.id):cSel.delete(c.id));cDelM=false;renderCli();return}if(e.target.id==='cimp'){const f=e.target.files[0];e.target.value='';if(f)impCli(f)}});
 $('#vPro').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tsel){grpA='prod';setTab(b.dataset.tsel);ptz='';pEd=null;pdl=null;renderPro();return}
  if(b.dataset.tgrp){grpA='sem';ptz='';pEd=null;pdl=null;renderPro();return}
@@ -1034,6 +1062,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 19:34</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 21/12 21:27</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
