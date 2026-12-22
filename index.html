@@ -191,6 +191,8 @@ const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,
 const brl0=n=>'R$ '+Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
 const fN=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
 const vIn=n=>String(r2(n)).replace('.',',');
+document.addEventListener('focusout',e=>{const t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-rs')){const v=String(t.value).trim();if(v){const n=nm(v);t.value=n>0?brl(n):''}}},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-rs')&&t.value){const n=nm(t.value);if(n>0)t.value=vIn(n).replace(/,(\d)$/,',$10').replace(/^(\d+)$/,'$1,00');setTimeout(()=>{try{t.select()}catch(_){}},0)}},true);
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const fone=t=>{let d=String(t||'').replace(/\D/g,'');if(!d)return '';if(d.length<=11)d='55'+d;return d};
@@ -378,11 +380,11 @@ function renderPro(){
   <label>Tipo<select name="cat">${CAT.filter(c=>SM?c==='Sementes':c!=='Sementes').map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select></label>
   <label>Unidade<select name="un">${['L','kg','sc','un'].map(u=>`<option ${u===e.un?'selected':''}>${u}</option>`).join('')}</select></label>
   <label>Embalagem<input name="emb" value="${esc(e.emb)}" placeholder="${SM?'1':'20'}"></label>
-  <label>Custo (R$ por unidade)<input name="custo" inputmode="decimal" value="${nm(e.custo)>0?esc(vIn(nm(e.custo))):''}"></label>
+  <label>Custo (R$ por unidade)<input name="custo" data-rs inputmode="decimal" placeholder="R$ 0,00" value="${nm(e.custo)>0?esc(brl(nm(e.custo))):''}"></label>
   <label>Vencimento do custo<input name="custoVenc" type="date" value="${esc(e.custoVenc)}"></label>
   <label>Estoque<input name="estoque" inputmode="decimal" value="${e.estoque!=null&&e.estoque!==''?esc(vIn(nm(e.estoque))):''}" placeholder="vazio = sem limite"></label>
   <h3 style="font-size:17px;margin-top:6px">Preço de venda por prazo (R$ por unidade)</h3>
-  ${FV.map(v=>`<label>${dBR(v)}${v===B()?' · padrão':''}<input name="pz_${v}" inputmode="decimal" value="${nm(e.precos?.[v])>0?esc(vIn(nm(e.precos[v]))):''}"></label>`).join('')}
+  ${FV.map(v=>`<label>${dBR(v)}${v===B()?' · padrão':''}<input name="pz_${v}" data-rs inputmode="decimal" placeholder="R$ 0,00" value="${nm(e.precos?.[v])>0?esc(brl(nm(e.precos[v]))):''}"></label>`).join('')}
   <p class="hint full">Para um produto novo basta o preço do prazo padrão da ${TABS[tabA]} (${dBR(B())}); os outros prazos são calculados.</p>
   <label class="full" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="descOk" style="width:22px;min-height:22px" ${e.semDesc?'':'checked'}>Vendedor pode dar desconto neste produto</label>
   <label class="full" style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" name="ativo" style="width:22px;min-height:22px" ${e.ativo!==false?'checked':''}>Disponível para cotar</label>
@@ -393,7 +395,7 @@ function renderPro(){
  :`<div class="eh" style="display:flex;justify-content:space-between"><button type="button" id="lpV">← Voltar</button>${NUV?'<button type="button" class="pri" id="lpAt">Atualizar preços</button>':''}</div><div class="grp" style="margin-top:12px"><h2>Lista de preços</h2></div>`+tsel)
  +`<div class="row" style="margin-top:18px"><label style="flex:0 1 260px">Ver preços para pagamento em<select id="ptz">${VS.map(v=>`<option value="${v}" ${v===ptz?'selected':''}>${dBR(v)}${v===B()?' · padrão':''}</option>`).join('')}</select></label></div>`
  +(!g&&L.length?`<div class="lpw">${CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<h4>${c}</h4><table class="lp"><tbody>${L.filter(p=>p.cat===c).map(p=>`<tr><td><b>${esc(p.nome)}</b>${p.pa?` <span>${esc(p.pa)}</span>`:''}</td><td class="e">${esc(embTx(p))}</td><td class="v">${brl(tabV(p,ptz))}</td></tr>`).join('')}</tbody></table>`).join('')}</div>`:'')
- +(g&&L.length?CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<div class="grp" style="margin-top:18px"><h2>${c}</h2><div class="scroll"><table><thead><tr><th>Produto</th><th>Emb.</th><th>Preço ${dBR(ptz)}</th>${g?'<th>Custo</th><th>Margem</th><th>Desconto</th>':''}${g?'<th>Estoque</th>':''}${g?'<th></th>':''}</tr></thead><tbody>${L.filter(p=>p.cat===c).map(p=>{const pr=tabV(p,ptz),ca=cAj(p,ptz),m=mg(pr,ca);return `<tr${p.ativo===false?' style="opacity:.5"':''}><td><b>${esc(p.nome)}</b>${p.pa?'<br><small>'+esc(p.pa)+'</small>':''}</td><td>${esc(p.emb||'')}${p.emb?' '+esc(p.un):''}</td><td style="white-space:nowrap"><input class="pin" data-pin="${esc(p.id)}" inputmode="decimal" aria-label="Preço ${esc(p.nome)} em ${dBR(ptz)}" value="${pr>0?esc(brl(pr)):''}">${nm(p.precos?.[ptz])>0?'':'<br><small>calculado</small>'}</td>${g?`<td>${nm(p.custo)>0?brl(nm(p.custo))+(p.custoVenc?'<br><small>venc. '+dBR(p.custoVenc)+'</small>':'')+(p.custoVenc&&cAj(p,B())!==nm(p.custo)?'<br><small style="color:#14351f;font-weight:700">no mês do vendedor ('+dBR(B())+'): '+brl(cAj(p,B()))+'</small><br><small>'+cTx(p,B())+'</small>':''):'—'}</td><td>${isFinite(m)?fN(m)+'%':'—'}</td><td><button type="button" data-tdesc="${esc(p.id)}" aria-pressed="${!p.semDesc}" style="min-height:36px;padding:0 14px;color:#fff;border-color:transparent;background:${p.semDesc?'#b3261e':'#2f6b3d'}">${p.semDesc?'Não':'Sim'}</button></td>`:''}${g?`<td>${temEst(p)?fN(nm(p.estoque)):'—'}</td>`:''}${g?`<td style="white-space:nowrap"><button type="button" data-ped="${esc(p.id)}">Editar</button> <button type="button" class="del${pdl===p.id?' conf':''}" data-pdl="${esc(p.id)}">${pdl===p.id?'Confirmar':'Excluir'}</button></td>`:''}</tr>`}).join('')}</tbody></table></div></div>`).join(''):(L.length?'':'<p class="vz">Nenhum produto cadastrado ainda.</p>'));
+ +(g&&L.length?CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<div class="grp" style="margin-top:18px"><h2>${c}</h2><div class="scroll"><table><thead><tr><th>Produto</th><th>Emb.</th><th>Preço ${dBR(ptz)}</th>${g?'<th>Custo</th><th>Margem</th><th>Desconto</th>':''}${g?'<th>Estoque</th>':''}${g?'<th></th>':''}</tr></thead><tbody>${L.filter(p=>p.cat===c).map(p=>{const pr=tabV(p,ptz),ca=cAj(p,ptz),m=mg(pr,ca);return `<tr${p.ativo===false?' style="opacity:.5"':''}><td><b>${esc(p.nome)}</b>${p.pa?'<br><small>'+esc(p.pa)+'</small>':''}</td><td>${esc(p.emb||'')}${p.emb?' '+esc(p.un):''}</td><td style="white-space:nowrap"><input class="pin" data-pin="${esc(p.id)}" data-rs inputmode="decimal" aria-label="Preço ${esc(p.nome)} em ${dBR(ptz)}" value="${pr>0?esc(brl(pr)):''}">${nm(p.precos?.[ptz])>0?'':'<br><small>calculado</small>'}</td>${g?`<td>${nm(p.custo)>0?brl(nm(p.custo))+(p.custoVenc?'<br><small>venc. '+dBR(p.custoVenc)+'</small>':'')+(p.custoVenc&&cAj(p,B())!==nm(p.custo)?'<br><small style="color:#14351f;font-weight:700">no mês do vendedor ('+dBR(B())+'): '+brl(cAj(p,B()))+'</small><br><small>'+cTx(p,B())+'</small>':''):'—'}</td><td>${isFinite(m)?fN(m)+'%':'—'}</td><td><button type="button" data-tdesc="${esc(p.id)}" aria-pressed="${!p.semDesc}" style="min-height:36px;padding:0 14px;color:#fff;border-color:transparent;background:${p.semDesc?'#b3261e':'#2f6b3d'}">${p.semDesc?'Não':'Sim'}</button></td>`:''}${g?`<td>${temEst(p)?fN(nm(p.estoque)):'—'}</td>`:''}${g?`<td style="white-space:nowrap"><button type="button" data-ped="${esc(p.id)}">Editar</button> <button type="button" class="del${pdl===p.id?' conf':''}" data-pdl="${esc(p.id)}">${pdl===p.id?'Confirmar':'Excluir'}</button></td>`:''}</tr>`}).join('')}</tbody></table></div></div>`).join(''):(L.length?'':'<p class="vz">Nenhum produto cadastrado ainda.</p>'));
 }
 
 /* ---------- editor da cotação ---------- */
@@ -449,7 +451,7 @@ function itHTML(it,i,dis){const u=esc(it.un||'un.'),pd=dis||(!gest()&&prod(it.pi
  <div class="nmr"><b>${esc(it.prod||prod(it.pid)?.nome||'')}</b>${!dis?`<button type="button" class="del x" data-rm="${i}" aria-label="Remover ${esc(it.prod)}">✕</button>`:''}</div>
  <div class="g4" style="grid-template-columns:repeat(${nm(ed.area)>0?4:3},minmax(0,1fr))">${nm(ed.area)>0?`<label>Dose (${u}/ha)<input data-i="${i}" data-k="dose" inputmode="decimal" ${dis} value="${esc(it.dose||'')}"></label>`:''}<label>Volume (${u})${embN(prod(it.pid))?` · emb. ${esc(embTx(prod(it.pid)))}`:''}<input data-i="${i}" data-k="qtd" inputmode="decimal" ${dis} value="${esc(it.qtd)}"></label>
  <label>Preço lista<input data-lista="${i}" disabled value="${tb>0?esc(brl(tb)):''}"></label>
- <label>Preço final<input data-i="${i}" data-k="preco" inputmode="decimal" ${pd} value="${nm(it.preco)>0?esc(brl(nm(it.preco))):''}"></label></div>
+ <label>Preço final<input data-i="${i}" data-k="preco" data-rs inputmode="decimal" ${pd} value="${nm(it.preco)>0?esc(brl(nm(it.preco))):''}"></label></div>
  <div class="inf" data-inf="${i}"></div><p class="hint" data-w="${i}"></p></div>`}
 let sel=new Set(),pq='';
 function drawPick(){
@@ -1068,6 +1070,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 22/12 14:30</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 22/12 14:49</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
