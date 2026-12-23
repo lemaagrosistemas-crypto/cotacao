@@ -160,12 +160,14 @@ body.pko{overflow:hidden}.pkl h4{margin:10px 0 2px;color:var(--g2);font-size:15p
 .cliL{margin-top:12px;border-radius:12px;background:#14351f;overflow:hidden}.cliR{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.15)}.cliR:last-child{border-bottom:0}.cliR b{color:#fff;font-size:16px;display:block}.cliR .cliV{color:#e8b02a;font-size:13px;font-weight:700;display:block}.cliR .cliT{color:#fff;font-size:14px;display:block;opacity:.9}.cliR .acts{display:flex;gap:8px;margin:0;flex-wrap:wrap;justify-content:flex-end}.cliR button{min-height:38px;padding:0 14px;background:#e8b02a;border:2px solid #e8b02a;color:#1b1404;font-weight:800}.cliR button[data-cdelok]{background:#b3261e!important;border-color:#b3261e!important;color:#fff!important}
 .cliB{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.cliCk{display:flex;align-items:center;gap:8px;font-weight:800;color:#14351f}.cliB button{min-height:40px}.cliN{display:flex;align-items:center;gap:12px;cursor:pointer;flex:1;min-width:0}.cliN input,.cliCk input{width:22px;height:22px;min-height:0;accent-color:#e8b02a;flex:none}
 .avz{background:#14351f;border:3px solid #e8b02a;border-radius:14px;padding:14px 16px;margin:0 0 16px;color:#fff}.avz h2{margin:0 0 4px;font-size:18px;color:#e8b02a}.avz p{margin:0 0 10px;color:#fff;font-size:14px}.avR{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}.avR b{color:#fff;display:block;font-size:16px}.avR small{color:#e8e2c6;font-size:13px}.avR .acts{display:flex;gap:8px;flex-wrap:wrap;margin:0}.avR button{min-height:40px;padding:0 14px;background:#fff;color:#14351f;border:2px solid #fff;font-weight:800}.avR button.pri{background:#e8b02a;border-color:#e8b02a;color:#1b1404}
+.ceE,.ceE:hover,.ceE:focus,.ceE:active{background:transparent!important;border:0!important;box-shadow:none!important;outline:none;min-height:0;padding:0;margin:0;color:inherit!important;font:inherit!important;text-align:left;cursor:pointer;line-height:inherit}.ceE:focus-visible{outline:2px solid #e8b02a;outline-offset:2px}.ceE span{color:#9db5a3;font-weight:400;font-size:12px}.ceB{background:#fff3cc;border:2px solid #e8b02a;border-radius:10px;padding:8px;min-width:170px}.ceB b{color:#14351f;font-size:13px}.ceB input{width:130px;min-height:38px}.ceB button{min-height:36px;padding:0 12px}
+.pldt{font-size:13px;color:#5b6b60;text-align:center;line-height:1.3;white-space:nowrap;padding:0 10px}.pldt b{color:#14351f;font-size:15px}
 </style>
  <section id="vEd" hidden></section>
 </main>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-22","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
+<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-23","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
 <script>
 {
 const LOCALG=!!(window.__LEMA_LOCAL__&&window.__LEMA_LOCAL__.gestor),LOCAL=!!window.__LEMA_LOCAL__&&!LOCALG;
@@ -206,7 +208,11 @@ const vNm=id=>id?(up(vend[id]||names[id])||'VENDEDOR'):'SEM VENDEDOR';
 function aviso(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>t.style.display='none',5000)}
 
 /* ---------- preço e regras ---------- */
-const CAT=['Herbicida','Fungicida','Inseticida','Nutrição','Óleos e adjuvantes','Biológicos','Sementes','Outro'];let grpA='prod',pkSem=false,penvC=null;const isSem=p=>(p&&p.cat)==='Sementes',noGrp=p=>grpA==='sem'?isSem(p):!isSem(p);
+const CAT=['Herbicida','Fungicida','Inseticida','Nutrição','Óleos e adjuvantes','Biológicos','Sementes','Outro'];let grpA='prod',pkSem=false,penvC=null,ceEd=null;
+const ceCel=(p,k,disp)=>{if(grpA!=='sem')return disp;const nmK=k==='custo'?'o custo':'o estoque',on=ceEd&&ceEd.id===p.id&&ceEd.k===k;
+ if(on&&ceEd.f==='perg')return `<div class="ceB"><b>Alterar ${nmK} de ${esc(p.nome)}?</b><div class="row" style="margin-top:6px"><button type="button" class="pri" data-ces="1">Sim</button><button type="button" data-cen="1">Não</button></div></div>`;
+ if(on&&ceEd.f==='edit')return `<div class="ceB"><input id="ceI" ${k==='custo'?'data-rs placeholder="R$ 0,00"':'placeholder="0"'} inputmode="decimal" aria-label="Novo ${k} de ${esc(p.nome)}" value="${k==='custo'?(nm(p.custo)>0?esc(brl(nm(p.custo))):''):(temEst(p)?esc(fN(nm(p.estoque))):'')}"><div class="row" style="margin-top:6px"><button type="button" class="pri" data-ceok="1">Salvar</button><button type="button" data-cen="1">Cancelar</button></div></div>`;
+ return `<button type="button" class="ceE" data-ce="${esc(p.id)}" data-ck="${k}" title="Toque para alterar ${nmK}">${disp}</button>`};const isSem=p=>(p&&p.cat)==='Sementes',noGrp=p=>grpA==='sem'?isSem(p):!isSem(p);
 const ST={rascunho:'Cotação',aguardando:'Aguardando gestor',aprovada:'Aprovada pelo gestor',recusada:'Recusada pelo gestor',enviada:'Enviada ao produtor',ganha:'Pedido',perdida:'Perdida'};
 const ABERTA=['rascunho','aguardando','aprovada','recusada','enviada'];
 const MOT=['Preço','Prazo','Comprou de outro fornecedor','Desistiu da compra','Sem estoque','Outro'];
@@ -316,7 +322,7 @@ function renderCot(){
 }
 
 /* ---------- pedidos realizados ---------- */
-let pdq='',pmode='ped',pdel=null,pdv='',pcli=null;const doCli=(x,c)=>x.clienteId===c.id||norm(x.clienteNome)===norm(c.nome);
+let pdq='',pmode='ped',pdel=null,pdv='',pcli=null,pvc=null;const doCli=(x,c)=>x.clienteId===c.id||norm(x.clienteNome)===norm(c.nome);
 function renderPed(){
  const C=pmode==='cot',A=pmode==='apr',q=norm(pdq);
  const vids=gest()?[...new Set(cots.map(x=>x.vendedorId||''))].sort((a,b)=>vNm(a).localeCompare(vNm(b),'pt-BR')):[];if(pdv&&!vids.includes(pdv))pdv='';
@@ -326,7 +332,7 @@ function renderPed(){
   <div class="grp" style="margin-top:12px"><h2>${A?'Para aprovar':C?'Cotações realizadas':'Pedidos realizados'}${pcli?' · '+esc(pcli.nome):''}</h2>${pcli?`<p class="hint" style="margin:0 0 10px">Mostrando só ${C?'as cotações':'os pedidos'} deste cliente. <button type="button" id="pcliX" style="min-height:36px;margin-left:6px">Ver ${C?'cotações':'pedidos'} de todos os clientes</button></p>`:''}
   ${gest()&&vids.length?`<div class="bar" style="grid-template-columns:minmax(0,1fr);margin-bottom:8px"><select id="pdVd" aria-label="Vendedor"><option value="">TODOS OS VENDEDORES</option>${vids.map(v=>`<option value="${esc(v)}"${v===pdv?' selected':''}>${esc(vNm(v))}</option>`).join('')}</select></div>`:''}
   ${A?'':`<div class="bar" style="grid-template-columns:minmax(0,1fr)"><input id="pdQ" placeholder="BUSCAR PRODUTOR OU PRODUTO" value="${esc(pdq)}" aria-label="Buscar"></div>`}
-  ${L.length?`<div class="pls">${L.map(x=>`<div class="pl"><b>${esc(x.clienteNome)}${C&&!A?tag(x):''}${gest()?`<small style="display:block;font-weight:400;color:var(--mut);font-size:13px">${esc(vNm(x.vendedorId))}</small>`:''}</b>${!C&&!A?`<span class="plv">${brl(tot(x))}</span>`:''}<span class="acts">${A?'':`<button type="button" class="pri" data-pb="${esc(x.id)}">Baixar</button>`}<button type="button" ${A?'class="pri" ':''}data-pa="${esc(x.id)}">Abrir</button>${C||(!A&&gest())?`<button type="button" class="del${pdel===x.id?' conf':''}" data-pd="${esc(x.id)}">${pdel===x.id?'Confirmar':'Excluir'}</button>`:''}</span></div>`).join('')}</div>`:`<p class="vz">${A?'Nenhuma cotação esperando aprovação.':C?'Nenhuma cotação gravada ainda.':'Nenhum pedido realizado ainda.'}</p>`}</div>`;
+  ${L.length?`<div class="pls">${L.map(x=>`<div class="pl"><b>${esc(x.clienteNome)}${C&&!A?tag(x):''}${gest()?`<small style="display:block;font-weight:400;color:var(--mut);font-size:13px">${esc(vNm(x.vendedorId))}</small>`:''}</b>${!C&&!A?`<span class="plv">${brl(tot(x))}</span>`:''}${C&&!A&&gest()?`<span class="pldt">${(()=>{const d=x.criado||x.data||x.atualizado;if(!d)return '';const t=new Date(d);return 'Feita em<br><b>'+dBR(String(d).length>10&&!isNaN(t)?ymd(t):String(d).slice(0,10))+'</b>'})()}</span>`:''}<span class="acts">${A?'':`<button type="button" class="pri" data-pb="${esc(x.id)}">Baixar</button>`}<button type="button" ${A?'class="pri" ':''}data-pa="${esc(x.id)}">Abrir</button>${!C&&!A&&gest()?(pvc===x.id?`<button type="button" data-pvcok="${esc(x.id)}" style="background:#b3261e;color:#fff;border-color:#b3261e">Confirmar: voltar para cotação</button><button type="button" data-pvcx="1">Cancelar</button>`:`<button type="button" data-pvc="${esc(x.id)}">Voltar para cotação</button>`):''}${C||(!A&&gest())?`<button type="button" class="del${pdel===x.id?' conf':''}" data-pd="${esc(x.id)}">${pdel===x.id?'Confirmar':'Excluir'}</button>`:''}</span></div>`).join('')}</div>`:`<p class="vz">${A?'Nenhuma cotação esperando aprovação.':C?'Nenhuma cotação gravada ainda.':'Nenhum pedido realizado ainda.'}</p>`}</div>`;
 }
 
 /* ---------- clientes ---------- */
@@ -395,7 +401,7 @@ function renderPro(){
  :`<div class="eh" style="display:flex;justify-content:space-between"><button type="button" id="lpV">← Voltar</button>${NUV?'<button type="button" class="pri" id="lpAt">Atualizar preços</button>':''}</div><div class="grp" style="margin-top:12px"><h2>Lista de preços</h2></div>`+tsel)
  +`<div class="row" style="margin-top:18px"><label style="flex:0 1 260px">Ver preços para pagamento em<select id="ptz">${VS.map(v=>`<option value="${v}" ${v===ptz?'selected':''}>${dBR(v)}${v===B()?' · padrão':''}</option>`).join('')}</select></label></div>`
  +(!g&&L.length?`<div class="lpw">${CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<h4>${c}</h4><table class="lp"><tbody>${L.filter(p=>p.cat===c).map(p=>`<tr><td><b>${esc(p.nome)}</b>${p.pa?` <span>${esc(p.pa)}</span>`:''}</td><td class="e">${esc(embTx(p))}</td><td class="v">${brl(tabV(p,ptz))}</td></tr>`).join('')}</tbody></table>`).join('')}</div>`:'')
- +(g&&L.length?CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<div class="grp" style="margin-top:18px"><h2>${c}</h2><div class="scroll"><table><thead><tr><th>Produto</th><th>Emb.</th><th>Preço ${dBR(ptz)}</th>${g?'<th>Custo</th><th>Margem</th><th>Desconto</th>':''}${g?'<th>Estoque</th>':''}${g?'<th></th>':''}</tr></thead><tbody>${L.filter(p=>p.cat===c).map(p=>{const pr=tabV(p,ptz),ca=cAj(p,ptz),m=mg(pr,ca);return `<tr${p.ativo===false?' style="opacity:.5"':''}><td><b>${esc(p.nome)}</b>${p.pa?'<br><small>'+esc(p.pa)+'</small>':''}</td><td>${esc(p.emb||'')}${p.emb?' '+esc(p.un):''}</td><td style="white-space:nowrap"><input class="pin" data-pin="${esc(p.id)}" data-rs inputmode="decimal" aria-label="Preço ${esc(p.nome)} em ${dBR(ptz)}" value="${pr>0?esc(brl(pr)):''}">${nm(p.precos?.[ptz])>0?'':'<br><small>calculado</small>'}</td>${g?`<td>${nm(p.custo)>0?brl(nm(p.custo))+(p.custoVenc?'<br><small>venc. '+dBR(p.custoVenc)+'</small>':'')+(p.custoVenc&&cAj(p,B())!==nm(p.custo)?'<br><small style="color:#14351f;font-weight:700">no mês do vendedor ('+dBR(B())+'): '+brl(cAj(p,B()))+'</small><br><small>'+cTx(p,B())+'</small>':''):'—'}</td><td>${isFinite(m)?fN(m)+'%':'—'}</td><td><button type="button" data-tdesc="${esc(p.id)}" aria-pressed="${!p.semDesc}" style="min-height:36px;padding:0 14px;color:#fff;border-color:transparent;background:${p.semDesc?'#b3261e':'#2f6b3d'}">${p.semDesc?'Não':'Sim'}</button></td>`:''}${g?`<td>${temEst(p)?fN(nm(p.estoque)):'—'}</td>`:''}${g?`<td style="white-space:nowrap"><button type="button" data-ped="${esc(p.id)}">Editar</button> <button type="button" class="del${pdl===p.id?' conf':''}" data-pdl="${esc(p.id)}">${pdl===p.id?'Confirmar':'Excluir'}</button></td>`:''}</tr>`}).join('')}</tbody></table></div></div>`).join(''):(L.length?'':'<p class="vz">Nenhum produto cadastrado ainda.</p>'));
+ +(g&&L.length?CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<div class="grp" style="margin-top:18px"><h2>${c}</h2><div class="scroll"><table><thead><tr><th>Produto</th><th>Emb.</th><th>Preço ${dBR(ptz)}</th>${g?'<th>Custo</th><th>Venc. custo</th><th>Margem</th><th>Desconto</th>':''}${g?'<th>Estoque</th>':''}${g?'<th></th>':''}</tr></thead><tbody>${L.filter(p=>p.cat===c).map(p=>{const pr=tabV(p,ptz),ca=cAj(p,ptz),m=mg(pr,ca);return `<tr${p.ativo===false?' style="opacity:.5"':''}><td><b>${esc(p.nome)}</b>${p.pa?'<br><small>'+esc(p.pa)+'</small>':''}</td><td>${esc(p.emb||'')}${p.emb?' '+esc(p.un):''}</td><td style="white-space:nowrap"><input class="pin" data-pin="${esc(p.id)}" data-rs inputmode="decimal" aria-label="Preço ${esc(p.nome)} em ${dBR(ptz)}" value="${pr>0?esc(brl(pr)):''}">${nm(p.precos?.[ptz])>0?'':'<br><small>calculado</small>'}</td>${g?`<td style="white-space:nowrap">${ceCel(p,'custo',nm(p.custo)>0?brl(nm(p.custo)):'—')}</td><td style="white-space:nowrap">${p.custoVenc?dBR(p.custoVenc):'—'}</td><td>${isFinite(m)?fN(m)+'%':'—'}</td><td><button type="button" data-tdesc="${esc(p.id)}" aria-pressed="${!p.semDesc}" style="min-height:36px;padding:0 14px;color:#fff;border-color:transparent;background:${p.semDesc?'#b3261e':'#2f6b3d'}">${p.semDesc?'Não':'Sim'}</button></td>`:''}${g?`<td>${ceCel(p,'estoque',temEst(p)?fN(nm(p.estoque)):'—')}</td>`:''}${g?`<td style="white-space:nowrap"><button type="button" data-ped="${esc(p.id)}">Editar</button> <button type="button" class="del${pdl===p.id?' conf':''}" data-pdl="${esc(p.id)}">${pdl===p.id?'Confirmar':'Excluir'}</button></td>`:''}</tr>`}).join('')}</tbody></table></div></div>`).join(''):(L.length?'':'<p class="vz">Nenhum produto cadastrado ainda.</p>'));
 }
 
 /* ---------- editor da cotação ---------- */
@@ -415,7 +421,7 @@ function abrir(q,cli,tb){
  ed.area=ed.area?vIn(nm(ed.area)):'';ed.itens.forEach(it=>{if(it.dose)it.dose=vIn(nm(it.dose));if(!it.venc)it.venc=ed.venc||B();it.preco=it.preco===''?'':vIn(nm(it.preco));it.desc=vIn(desc(it))});
  arm=null;drawEd();show('ed');scrollTo({top:$('main').offsetTop-8});
 }
-const trava=()=>!!ed&&(['ganha','perdida'].includes(ed.status)||(ed.status==='aguardando'&&!gest()));
+const trava=()=>!!ed&&!ed._edPed&&(['ganha','perdida'].includes(ed.status)||(ed.status==='aguardando'&&!gest()));
 function prodOpts(sel){return '<option value="">Escolha o produto</option>'+CAT.map(c=>{const L=prods.filter(p=>p.cat===c&&(p.ativo!==false||p.id===sel)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));return L.length?`<optgroup label="${c}">${L.map(p=>`<option value="${esc(p.id)}" ${p.id===sel?'selected':''}>${esc(pNm(p))}</option>`).join('')}</optgroup>`:''}).join('')}
 function drawEd(){
  const t=trava(),dis=t?'disabled':'';
@@ -461,7 +467,7 @@ function drawPick(){
  $('#ePick').innerHTML=`<div class="pk" role="dialog" aria-modal="true" aria-label="${pkSem?'Escolher sementes':'Escolher produtos'}"><h3>${pkSem?'Escolher sementes · '+TABS[tabDe(ed)]:'Escolher produtos'}</h3><div class="row"><input id="pkQ" placeholder="${pkSem?'BUSCAR SEMENTE':'BUSCAR PRODUTO OU PRINCÍPIO ATIVO'}" value="${esc(pq)}" style="flex:1 1 240px;width:auto" aria-label="Buscar produto"><button type="button" class="pri" id="pkOk">Adicionar ${sel.size||''} produto(s)</button><button type="button" id="pkX">Cancelar</button></div>
   <div class="pkl">${CAT.filter(c=>L.some(p=>p.cat===c)).map(c=>`<h4>${c}</h4>${L.filter(p=>p.cat===c).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).map(p=>`<label class="pki${sel.has(p.id)?' on':''}"><input type="checkbox" data-sel="${esc(p.id)}" ${sel.has(p.id)?'checked':''}><span><b>${esc(p.nome)}</b>${p.pa?' · '+esc(p.pa):''}${ja.has(p.id)?' <small>(já na cotação)</small>':''}</span><small>${brl(tabV(p,B()))}</small></label>`).join('')}`).join('')||`<p class="vz">${pkSem?'Nenhuma semente na tabela Semente '+TABS[tabDe(ed)]+'.':'Nenhum produto encontrado.'}</p>`}</div></div>`;
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ePick')?.innerHTML){$('#ePick').innerHTML='';document.body.classList.remove('pko')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='ceI'){e.preventDefault();e.target.blur();$('[data-ceok]')?.click();return}if(e.key==='Escape'&&$('#ePick')?.innerHTML){$('#ePick').innerHTML='';document.body.classList.remove('pko')}});
 $('#vEd').addEventListener('input',e=>{if(e.target.id==='pkQ'){pq=e.target.value;drawPick();const x=$('#pkQ');x.focus();x.setSelectionRange(x.value.length,x.value.length)}});
 $('#vEd').addEventListener('change',e=>{const id=e.target.dataset.sel;if(!id)return;e.target.checked?sel.add(id):sel.delete(id);e.target.closest('label').classList.toggle('on',e.target.checked);$('#pkOk').textContent=`Adicionar ${sel.size||''} produto(s)`});
 function sync(){const v=id=>document.getElementById(id);if(!ed||!v('eCli'))return;ed.clienteNome=up(v('eCli').value);ed.tel=v('eTel').value;ed.data=isoBR(v('eData').value)||ed.data;ed.valid=isoBR(v('eValid').value)||ed.valid;ed.retorno=isoBR(v('eRet').value)||ed.retorno;ed.obs=v('eObs').value}
@@ -508,7 +514,8 @@ function calc(){
 function acts(){
  const a=$('#eAct'),b=$('#eBox'),g=gest(),s=ed.status,pr=qPrecisa(ed),tem=ed.itens.some(i=>i.pid);
  let h='',bx='';
- if(['ganha','perdida'].includes(s)){h=ed.pedidoNum&&s==='ganha'?`<button type="button" class="pri" id="ePedX">Planilha</button>${LOCAL&&!NUV?'<button type="button" id="eArqG">Arquivo para o gestor</button>':''}`:`<button type="button" id="eReab">Reabrir</button><button type="button" id="eDup">Duplicar</button>`}
+ if(ed._edPed){h='<button type="button" class="pri" id="eEdPedOk">Salvar alterações do pedido</button><button type="button" id="eEdPedX">Cancelar edição</button>';bx='<div class="box"><b>Editando o pedido '+esc(ed.pedidoNum||'')+'.</b><span class="hint">Altere produtos, volumes, preços ou pagamento e toque em Salvar alterações do pedido. O vendedor e o faturamento recebem o pedido alterado.</span></div>'}
+ else if(['ganha','perdida'].includes(s)){h=ed.pedidoNum&&s==='ganha'?`${g?'<button type="button" id="eEdPed">Editar pedido</button>':''}<button type="button" class="pri" id="ePedX">Planilha</button>${LOCAL&&!NUV?'<button type="button" id="eArqG">Arquivo para o gestor</button>':''}`:`<button type="button" id="eReab">Reabrir</button><button type="button" id="eDup">Duplicar</button>`}
  else if(s==='aguardando'){
   if(g)h=`<button type="button" class="pri" id="eAprov">Aprovar e devolver ao vendedor</button><button type="button" id="eSv">Gravar</button>`;
   else{h=LOCAL&&!NUV?'<button type="button" id="eArqG">Baixar de novo o arquivo para o gestor</button>':'';bx=NUV&&LOCAL?'<div class="box"><b>Com o gestor.</b><span class="hint">A cotação já foi pela internet. Ligue para ele e combine o desconto. Quando ele aprovar, ela volta sozinha como “Aprovada pelo gestor” (precisa de internet).</span></div>':LOCAL?'<div class="box"><b>Com o gestor.</b><span class="hint">Mande o arquivo ao gestor e ligue para ele. Quando ele devolver o arquivo, toque em “Importar arquivo do gestor” na tela inicial.</span></div>':'<div class="box"><b>Com o gestor.</b><span class="hint">Ligue para ele e combine o desconto. Quando ele devolver, a cotação aparece como “Aprovada pelo gestor”.</span></div>'}
@@ -548,6 +555,7 @@ async function salvar(st,acao,extra){
   else if(ed.tel&&ed.tel!==c.tel)await db.doc('clientes/'+c.id).set({...c,tel:ed.tel});
   let status=st||ed.status||'rascunho';
   if(!st&&qPrecisa({itens:L})&&['aprovada','enviada'].includes(status))status='rascunho';
+  L.forEach(it=>{const acima=!!it.pid&&desc(it)>dMi(it)+1e-9;if(acima&&(gest()||aprovOk(it)))it.libG=true;else delete it.libG});
   const hist=[...(ed.hist||[])];if(acao)hist.push({em:agora,por:me||null,acao});else if(!ed.id)hist.push({em:agora,por:me||null,acao:'Cotação criada'});
   const d={...ed,...(extra||{}),id,clienteId:c.id,clienteNome:c.nome,itens:L,total:r2(tot({itens:L})),status,hist,vendedorId:ed.vendedorId||me||null,criado:ed.criado||agora,atualizado:agora};
   await Promise.race([db.doc('cotacoes/'+id).set(clone(d)),new Promise((_,no)=>setTimeout(()=>no(new Error('sem resposta')),20000))]);
@@ -604,6 +612,9 @@ $('#vEd').addEventListener('click',async e=>{const b=e.target.closest('button,a'
  if(b.id==='eSvC'){const ok=await salvar(null,ed.id?'Cotação alterada':null);if(ok){drawEd();aviso('Gravada como cotação')}return}
  if(b.id==='eSvP'){if(b.classList.contains('off'))return;await gerarPed(false);return}
  if(b.id==='eGer'){const ok=await salvar('aguardando','Enviada ao gestor',{pedidoGer:new Date().toISOString(),motivoG:''});if(ok){const q=clone(ed);drawEd();if(LOCAL&&!NUV)await arqParaGestor(q);else aviso(NUV?'Enviada ao gestor pela internet. Ligue para ele e combine o desconto.':'Cotação enviada ao gestor. Ligue para ele e combine o desconto.')}return}
+ if(b.id==='eEdPed'){if(!gest())return;ed._edPed=true;drawEd();return}
+ if(b.id==='eEdPedX'){const q=cots.find(x=>x.id===ed.id);if(q)abrir(q);return}
+ if(b.id==='eEdPedOk'){ed._edPed=false;const ok=await salvar('ganha','Pedido editado pelo gestor');if(ok){aviso('Pedido '+(ed.pedidoNum||'')+' alterado.');drawEd()}else{ed._edPed=true;drawEd()}return}
  if(b.id==='eVer'){sync();verQ();return}
  if(b.id==='eArqG'){await arqParaGestor(clone(ed));return}
  if(b.id==='eArqV'){await arqParaVendedor(clone(ed));return}
@@ -776,7 +787,7 @@ function render(){
  {const av=$('#vAv');if(av)av.innerHTML=(ed&&!$('#vEd').hidden)||tab==='ped'||(tab==='pro'&&!gest())?'':avisosHTML()}
  if(ed&&!$('#vEd').hidden)return;
  const a=document.activeElement,keep=a&&a.id&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT')?{id:a.id,s:a.selectionStart}:null;
- const inForm=a&&a.closest&&a.closest('form');if(inForm)return;
+ const inForm=a&&a.closest&&a.closest('form');if(inForm||(a&&a.id==='ceI'))return;
  if(tab==='cot')$('#vCot').innerHTML='';else if(tab==='cli')renderCli();else if(tab==='ped')renderPed();else renderPro();
  if(keep){const x=document.getElementById(keep.id);if(x){x.focus();try{x.setSelectionRange(keep.s,keep.s)}catch(_){}}}
 }
@@ -792,6 +803,9 @@ $('#cotsR').addEventListener('click',()=>{ed=null;pmode='cot';pdq='';pcli=null;s
 $('#peds').addEventListener('click',()=>{ed=null;pmode='ped';pdq='';pcli=null;show('ped');scrollTo({top:$('main').offsetTop-8})});
 $('#vPed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='pcliX'){pcli=null;renderPed();return}
+ if(b.dataset.pvc){pvc=b.dataset.pvc;pdel=null;renderPed();return}
+ if(b.dataset.pvcx){pvc=null;renderPed();return}
+ if(b.dataset.pvcok){const q=cots.find(x=>x.id===b.dataset.pvcok);pvc=null;if(!q||!gest())return;b.disabled=true;const agora=new Date().toISOString(),n=clone(q),pn=q.pedidoNum;delete n.pedidoNum;delete n.pedidoEm;delete n.fechada;n.status='rascunho';n.valid=addU(hoje(),VAL);n.atualizado=agora;n.hist=[...(q.hist||[]),{em:agora,por:me||null,acao:'Pedido '+(pn||'')+' voltou para cotação (gestor)'}];db.doc('cotacoes/'+q.id).set(clone(n)).then(()=>{aviso('O pedido '+(pn||'')+' voltou a ser cotação. Ele está em Cotações realizadas e o vendedor pode editar.');renderPed()},err=>aviso('Não foi possível: '+(err?.message||err)));return}
  if(b.id==='pdV'||b.id==='pdV2'){if(pcli){pcli=null;show('cli');return}show(gest()?'cot':'cot');return}
  if(b.dataset.pd){const id=b.dataset.pd;if(pdel!==id){pdel=id;renderPed();return}pdel=null;const ehP=!!(cots.find(x=>x.id===id)||{}).pedidoNum;db.doc('cotacoes/'+id).delete().then(()=>aviso(ehP?(NUV?'Pedido excluído. Ele também sai do programa do vendedor quando o celular dele tiver internet.':'Pedido excluído.'):'Cotação excluída'),err=>aviso('Não foi possível excluir: '+(err?.message||err)));return}
  if(pdel){pdel=null;renderPed()}
@@ -827,6 +841,10 @@ $('#vPro').addEventListener('click',async e=>{const b=e.target.closest('button')
  if(b.dataset.tsel2){grpA='sem';setTab(b.dataset.tsel2);ptz='';pEd=null;pdl=null;renderPro();return}
  if(b.id==='gProg'){gerarProgVendedor();return}
  if(b.id==='pexp'){exportarTabela();return}
+ if(b.dataset.ce){ceEd={id:b.dataset.ce,k:b.dataset.ck,f:'perg'};renderPro();return}
+ if(b.dataset.cen){ceEd=null;renderPro();return}
+ if(b.dataset.ces&&ceEd){ceEd.f='edit';renderPro();const i=$('#ceI');if(i){i.focus();try{i.select()}catch(_){}}return}
+ if(b.dataset.ceok&&ceEd){const p=prods.find(x=>x.id===ceEd.id),i=$('#ceI');if(!p||!i)return;const raw=String(i.value).trim(),v=nm(raw),k=ceEd.k;if(raw&&!(v>=0)){aviso('Digite um número válido.');return}const n=clone(p);if(k==='custo')n.custo=raw?v:'';else n.estoque=raw?v:'';ceEd=null;await db.doc('produtos/'+p.id).set(n);aviso(p.nome+': '+(k==='custo'?'custo '+(raw?brl(v):'apagado'):'estoque '+(raw?fN(v):'apagado'))+'.');renderPro();return}
  if(b.id==='penvX'){penvC=null;renderPro();return}
  if(b.id==='penvS'){penvC=null;NUV&&NUV.enviarTab().then(()=>renderPro());return}
  if(b.id==='penv'){if(!NUV)return;b.disabled=true;const vb=await NUV.verBase();if(vb&&vb!==st._tabEnv){penvC=vb;renderPro();return}NUV.enviarTab().then(()=>renderPro());return}
@@ -1070,6 +1088,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 22/12 14:49</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 23/12 11:05</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
