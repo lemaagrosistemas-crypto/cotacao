@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Cotação LEMA">
 <meta name="claude:search" content="Programa de cotação de produtos agrícolas para produtores rurais. O vendedor escolhe o produtor, os produtos, o volume e o prazo de pagamento de cada produto, vê o preço de tabela corrigido pelo prazo e envia a cotação pelo WhatsApp; desconto acima do limite vai antes para o gestor aprovar por e-mail. Na tela do vendedor aparecem só a marca e o botão de nova cotação. Tem cadastro de clientes e da tabela de preços por prazo, com custo e margem só para o gestor, painel de cotações com retorno a cobrar e fechamento. Visual verde e amarelo com a marca no topo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f4,#0f1a12);--card:light-dark(#fff,#172619);--ink:light-dark(#15211a,#e8efe8);--mut:light-dark(#5b6b60,#9db0a2);--line:light-dark(#dfe5dc,#2a3d2e);--g:#1f4d2b;--g2:light-dark(#2f6b3d,#7cc28e);--y:#e8b02a;--pk:light-dark(#fff3cc,#3a2f10);--red:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -166,8 +166,8 @@ body.pko{overflow:hidden}.pkl h4{margin:10px 0 2px;color:var(--g2);font-size:15p
  <section id="vEd" hidden></section>
 </main>
 <div id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-23","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
+
+<script>window.__LEMA_LOCAL__={"P":[],"C":{"base":"2027-08-25","baseSafra":"","taxa":1,"desc":4,"descSafra":""},"gerado":"2026-12-25","nuvem":{"url":"https://script.google.com/macros/s/AKfycbyT8-vhT9Xi4VfeYMmux5ipMTE0d5jYZl5iHX7lYIU_yhrrO4-R4Z-K7QEy_iAod7rf/exec","chave":""}};</script>
 <script>
 {
 const LOCALG=!!(window.__LEMA_LOCAL__&&window.__LEMA_LOCAL__.gestor),LOCAL=!!window.__LEMA_LOCAL__&&!LOCALG;
@@ -633,6 +633,7 @@ $('#vEd').addEventListener('click',async e=>{const b=e.target.closest('button,a'
 
 /* ---------- pedido em Excel (padrão do barter) ---------- */
 let ejP=null;
+let xlP=null;const loadXL=()=>window.XLSX?Promise.resolve(window.XLSX):xlP||(xlP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{xlP=null;no(new Error('Para importar a planilha precisa de internet.'))};document.head.appendChild(sc)}));
 const loadEJ=()=>window.ExcelJS?Promise.resolve(window.ExcelJS):ejP||(ejP=new Promise((ok,no)=>{const go=(u,nx)=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>ok(window.ExcelJS);sc.onerror=()=>nx?go(nx):(ejP=null,no(new Error('o gerador de Excel não carregou')));document.head.appendChild(sc)};go('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js')}));
 const fname=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 _-]/g,'').trim().replace(/\s+/g,'_');
 async function baixarPedido(tipo){
@@ -874,7 +875,7 @@ $('#vPro').addEventListener('change',e=>{if(e.target.id==='ptz'){ptz=e.target.va
 
 /* ---------- importar planilhas ---------- */
 async function lerPlan(f,chaves){
- const wb=XLSX.read(await f.arrayBuffer());const R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
+ await loadXL();const wb=XLSX.read(await f.arrayBuffer());const R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
  const h=R.findIndex(r=>r.some(x=>chaves.some(k=>norm(x).startsWith(k))));if(h<0)return null;
  const hd=R[h].map(norm);return {hd,rows:R.slice(h+1).filter(r=>r.some(x=>String(x).trim()!==''))};
 }
@@ -921,7 +922,7 @@ async function exportarTabela(){
 async function impPro(f){
  if(!window.XLSX){aviso('O leitor de Excel não carregou. Recarregue a página.');return}
  try{
-  const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
+  await loadXL();const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),R=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
   const h=R.findIndex(r=>r.some(x=>/^(nome comercial|produto|principio)/.test(norm(x))));if(h<0){aviso('Não achei a linha de títulos (nome comercial ou produto).');return}
   const hd=R[h].map(x=>isD(x)?'':norm(x)),dc=R[h].map((x,i)=>[dIso(x),i]).filter(x=>x[0]);
   const ix=(...ks)=>hd.findIndex(x=>ks.some(k=>x.startsWith(k)));
@@ -1088,6 +1089,6 @@ if(window.claude&&claude.use){
 }else $('#st').textContent='Abra esta página pelo Claude para usar.';
 }
 </script>
-<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 23/12 11:05</p><script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<p id="appVer" style="text-align:center;font-size:12px;opacity:.6;margin:24px 0 12px">Versão do app: 25/12 02:36</p><script>if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
